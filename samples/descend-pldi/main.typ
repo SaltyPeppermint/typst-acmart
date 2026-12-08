@@ -7,7 +7,7 @@
     kind: "figure",
     supplement: [Figure],
     //gap: 0.5em,
-    ..args
+    ..args,
   )
 }
 
@@ -36,13 +36,13 @@
     radius: 3pt,
     outset: 5pt,
     fill: rgb("#F9F9F9"),
-    stroke: 0.1mm + rgb("#a0a0a0")
+    stroke: 0.1mm + rgb("#a0a0a0"),
   ),
-  source
+  source,
 ) = {
   show raw.line: set text(..text-style)
   show raw: set text(..text-style)
-  
+
   set par(justify: false, leading: line-spacing)
 
   // We need to have different lines use different tables to allow for the text after the lang-box to go in its horizontal space.
@@ -51,7 +51,7 @@
     fill: rgb("#404040"),
     size: 7pt,
     font: sfFont,
-    str(number)
+    str(number),
   )
 
   show raw.where(block: true): it => context {
@@ -73,118 +73,148 @@
 
     let maximum-number-length = measure(number-style(lines.at(1))).width
 
-    stack(dir: ttb,
-      v(3pt),  
-      block(
-        inset: (left: 2pt),
-        width: width,
-        {
-          // darw box
-          place(top + right,
-            block(fill: fill,
-                  radius: radius,
-                  stroke: stroke,
-                  width: width - 6pt,
-                  height: 8pt +                     // top
-                          (lines.at(1) * 8pt) +     // line height
-                          ((lines.at(1)-1) * 3pt) + // line gaps
-                          5pt,                      // bottom
-            // draw language
-            place(top + right,
-              dx: -15pt, dy: -1.5pt,
-              rect(
-                fill: lang-box.fill,
-                stroke: lang-box.stroke,
-                inset: (x: 3.5pt, y: -1.1pt),
-                outset: lang-box.outset,
-                radius: radius,
-                text(size: 1.25em, lang)))))
-          stack(dir: ttb,
-            v(10.5pt),
-            stack(
-              dir: ttb,
-              spacing: line-spacing,
-              ..it
-                .lines
-                .slice(..lines)
-                .map(line => table(
-                  stroke: none,
-                  inset: 0pt,
-                  columns: (3pt, 1fr),
-                  column-gutter: (line-offset, 0pt),
-                  align: (number-align, left),
-                  if numbering {
-                    number-style(line.number)
-                  },
-                  line,
-                ))
-                .flatten()
-            )
-          )
-        }
-      )
-    )
+    stack(dir: ttb, v(3pt), block(
+      inset: (left: 2pt),
+      width: width,
+      {
+        // darw box
+        place(top + right, block(
+          fill: fill,
+          radius: radius,
+          stroke: stroke,
+          width: width - 6pt,
+          height: 8pt
+            + // top
+            (lines.at(1) * 8pt)
+            + // line height
+            ((lines.at(1) - 1) * 3pt)
+            + // line gaps
+            5pt, // bottom
+          // draw language
+          place(top + right, dx: -15pt, dy: -1.5pt, rect(
+            fill: lang-box.fill,
+            stroke: lang-box.stroke,
+            inset: (x: 3.5pt, y: -1.1pt),
+            outset: lang-box.outset,
+            radius: radius,
+            text(size: 1.25em, lang),
+          )),
+        ))
+        stack(dir: ttb, v(10.5pt), stack(
+          dir: ttb,
+          spacing: line-spacing,
+          ..it
+            .lines
+            .slice(..lines)
+            .map(line => table(
+              stroke: none,
+              inset: 0pt,
+              columns: (3pt, 1fr),
+              column-gutter: (line-offset, 0pt),
+              align: (number-align, left),
+              if numbering {
+                number-style(line.number)
+              },
+              line,
+            ))
+            .flatten(),
+        ))
+      },
+    ))
   }
 
   raw(block: true, lang: source.lang, source.text)
 }
 
-#let cudaCode(numbering: true, source) = codeListing(numbering: numbering, lang: text(font: ttFont, fill: rgb(208, 140, 0), size: 7pt, "CUDA"),
-  source)
+#let cudaCode(numbering: true, source) = codeListing(
+  numbering: numbering,
+  lang: text(font: ttFont, fill: rgb(208, 140, 0), size: 7pt, "CUDA"),
+  source,
+)
 
-#let descendCode(source, numbering: true, text-style: (font: ttFont, size: 8pt, spacing: 100%)) = codeListing(numbering: numbering, text-style: text-style, lang: text(font: ttFont, fill: rgb(10, 84, 175), size: 7pt, "Descend"),
-  source)
+#let descendCode(
+  source,
+  numbering: true,
+  text-style: (font: ttFont, size: 8pt, spacing: 100%),
+) = codeListing(
+  numbering: numbering,
+  text-style: text-style,
+  lang: text(font: ttFont, fill: rgb(10, 84, 175), size: 7pt, "Descend"),
+  source,
+)
 
 #show: acmart.with(
   format: "acmsmall",
   title: [#Descend: A Safe GPU Systems Programming Language],
   authors: {
-  let uniMuenster = (
+    let uniMuenster = (
       institution: "University of Münster",
       city: "Münster",
-      country: "Germany")
-  let tuBerlin = (
-        institution: "Technische Universität Berlin",
-        city: "Berlin",
-        country: "Germany")
-  (
-    ( name: "Bastian Köpcke",
-      email: "bastian.koepcke@uni-muenster.de",
-      orcid: "0000-0001-5271-6893",
-      affiliation: uniMuenster),
-    ( name: "Sergei Gorlatch",
-      email: "gorlatch@uni-muenster.de",
-      orcid: "0000-0003-3857-9380",
-      affiliation: uniMuenster),
-    ( name: "Michel Steuwer",
-      email: "michel.steuwer@tu-berlin.de",
-      orcid: "0000-0001-5048-0741",
-      affiliation: tuBerlin),
-  )},
+      country: "Germany",
+    )
+    let tuBerlin = (
+      institution: "Technische Universität Berlin",
+      city: "Berlin",
+      country: "Germany",
+    )
+    (
+      (
+        name: "Bastian Köpcke",
+        email: "bastian.koepcke@uni-muenster.de",
+        orcid: "0000-0001-5271-6893",
+        affiliation: uniMuenster,
+      ),
+      (
+        name: "Sergei Gorlatch",
+        email: "gorlatch@uni-muenster.de",
+        orcid: "0000-0003-3857-9380",
+        affiliation: uniMuenster,
+      ),
+      (
+        name: "Michel Steuwer",
+        email: "michel.steuwer@tu-berlin.de",
+        orcid: "0000-0001-5048-0741",
+        affiliation: tuBerlin,
+      ),
+    )
+  },
   abstract: [
-Graphics Processing Units (GPU) offer tremendous computational power by following a throughput oriented paradigm where many thousand computational units operate in parallel.
-Programming such massively parallel hardware is challenging.
-Programmers must correctly and efficiently coordinate thousands of threads and their accesses to various shared memory spaces.
-Existing mainstream GPU programming languages, such as CUDA and OpenCL, are based on C/C++ inheriting their fundamentally unsafe ways to access memory via raw pointers.
-This facilitates easy to make, but hard to detect bugs, such as _data races_ and _deadlocks_.
+    Graphics Processing Units (GPU) offer tremendous computational power by following a throughput oriented paradigm where many thousand computational units operate in parallel.
+    Programming such massively parallel hardware is challenging.
+    Programmers must correctly and efficiently coordinate thousands of threads and their accesses to various shared memory spaces.
+    Existing mainstream GPU programming languages, such as CUDA and OpenCL, are based on C/C++ inheriting their fundamentally unsafe ways to access memory via raw pointers.
+    This facilitates easy to make, but hard to detect bugs, such as _data races_ and _deadlocks_.
 
-In this paper, we present #Descend: a safe GPU programming language.
-In contrast to prior safe high-level GPU programming approaches, #Descend is an imperative GPU _systems programming language_ in the spirit of Rust, enforcing safe CPU and GPU memory management in the type system by tracking _Ownership_ and _Lifetimes_.
-#Descend introduces a new _holistic GPU programming_ model where computations are hierarchically scheduled over the GPU's _execution resources_: grid, blocks, warps, and threads.
-#Descend's extended _Borrow_ checking ensures that execution resources safely access memory regions without data races.
-For this, we introduced _views_ describing safe parallel access patterns of memory regions, as well as _atomic_ variables.
-For memory accesses that can't be checked by our type system, users can annotate limited code sections as #code[`unsafe`].
+    In this paper, we present #Descend: a safe GPU programming language.
+    In contrast to prior safe high-level GPU programming approaches, #Descend is an imperative GPU _systems programming language_ in the spirit of Rust, enforcing safe CPU and GPU memory management in the type system by tracking _Ownership_ and _Lifetimes_.
+    #Descend introduces a new _holistic GPU programming_ model where computations are hierarchically scheduled over the GPU's _execution resources_: grid, blocks, warps, and threads.
+    #Descend's extended _Borrow_ checking ensures that execution resources safely access memory regions without data races.
+    For this, we introduced _views_ describing safe parallel access patterns of memory regions, as well as _atomic_ variables.
+    For memory accesses that can't be checked by our type system, users can annotate limited code sections as #code[`unsafe`].
 
-We discuss the memory safety guarantees offered by #Descend and evaluate our implementation using multiple benchmarks, demonstrating that #Descend is capable of expressing real-world GPU programs showing competitive performance compared to manually written CUDA programs lacking #Descend's safety guarantees.
+    We discuss the memory safety guarantees offered by #Descend and evaluate our implementation using multiple benchmarks, demonstrating that #Descend is capable of expressing real-world GPU programs showing competitive performance compared to manually written CUDA programs lacking #Descend's safety guarantees.
   ],
   ccs: (
-    ([Software and its engineering], (
+    (
+      [Software and its engineering],
+      (
         (500, [Parallel programming languages]),
-        (300, [Imperative languages]))),
-    ([Theory of computation], (
-        (300, [Logic and verification]),))
+        (300, [Imperative languages]),
+      ),
+    ),
+    (
+      [Theory of computation],
+      (
+        (300, [Logic and verification]),
+      ),
+    ),
   ),
-  keywords: ("GPU programming", "language design", "memory safety", "type systems"),
+  keywords: (
+    "GPU programming",
+    "language design",
+    "memory safety",
+    "type systems",
+  ),
   copyright: "acmlicensed",
 
   acmJournal: "PACMPL",
@@ -210,19 +240,21 @@ As both languages are based on C/C++ they inherit their fundamentally unsafe way
 Furthermore, to coordinate threads and ensure a consistent view of the memory, manual synchronization primitives must be used correctly.
 This leads to easy-to-make, but often hard to detect bugs, particularly race conditions when accessing the same memory from multiple threads and deadlocks when using synchronization incorrectly.
 
-#figure(placement: top,
-caption: [A CUDA matrix transposition GPU kernel. A subtle indexing bug in line 4 leads to a data race.],
-cudaCode(```cpp
-__global__ void transpose(const double *input, double *output) {
-    __shared__ float tmp[1024];
-    for (int j = 0; j < 32; j += 8) {
-        tmp[threadIdx.y+j *32+threadIdx.x] =
-            input[(blockIdx.y*32+threadIdx.y+j)*2048 + blockIdx.x*32+threadIdx.x]; }
-    __syncthreads();
-    for (int j = 0; j < 32; j += 8) {
-        output[(blockIdx.x*32+threadIdx.y+j)*2048 + blockIdx.y*32+threadIdx.x] =
-            tmp[threadIdx.x*32+threadIdx.y+j]; } }
-```)) <lst:cuda-transpose-example>
+#figure(
+  placement: top,
+  caption: [A CUDA matrix transposition GPU kernel. A subtle indexing bug in line 4 leads to a data race.],
+  cudaCode(```cpp
+  __global__ void transpose(const double *input, double *output) {
+      __shared__ float tmp[1024];
+      for (int j = 0; j < 32; j += 8) {
+          tmp[threadIdx.y+j *32+threadIdx.x] =
+              input[(blockIdx.y*32+threadIdx.y+j)*2048 + blockIdx.x*32+threadIdx.x]; }
+      __syncthreads();
+      for (int j = 0; j < 32; j += 8) {
+          output[(blockIdx.x*32+threadIdx.y+j)*2048 + blockIdx.y*32+threadIdx.x] =
+              tmp[threadIdx.x*32+threadIdx.y+j]; } }
+  ```),
+) <lst:cuda-transpose-example>
 
 @lst:cuda-transpose-example shows a CUDA kernel function, executed in parallel on the GPU to transpose a matrix.
 In lines 4--5, each thread copies four matrix elements into a buffer and then---after a synchronization---copies the transposed elements to the output.
@@ -253,22 +285,24 @@ Compositions of views allow for describing complex memory accesses.
 For the example, the borrow checking of #Descend is capable to statically determine that the parallel write access into the shared temporary buffer and the output are safe.
 Similarly, #Descend statically enforces the correct use of the synchronization, that cannot be forgotten or placed incorrectly.
 
-#figure(placement: top,
-caption: [A #Descend function performing a memory safe matrix transposition.],
-descendCode(```rust
-fn transpose(input:  &gpu.global [[f64;2048];2048], output: &uniq gpu.global [[f64;2048];2048],
-             [grid.blocks.forall(X).forall(Y)] tmp: &uniq gpu.shared [[f64;32];32]
-) -[grid: gpu.grid<XY<64,64>,XY<32,8>>]-> () {
-  sched(Y,X) block in grid {
-    sched(Y,X) thread in block {
-      for i in 0..4 {
-        tmp.group_by_row::<32,4>[[thread]][i] =
-          input.group_by_tile::<32,32>.transpose[[block]].group_by_row::<32,4>[[thread]][i] };
-      sync(block);
-      for i in 0..4 {
-        output.group_by_tile::<32,32>[[block]].group_by_row::<32,4>[[thread]][i] =
-          tmp.group_by_row::<32,4>[[thread]][i] } } } }
-```)) <lst:descend-transpose-example>
+#figure(
+  placement: top,
+  caption: [A #Descend function performing a memory safe matrix transposition.],
+  descendCode(```rust
+  fn transpose(input:  &gpu.global [[f64;2048];2048], output: &uniq gpu.global [[f64;2048];2048],
+               [grid.blocks.forall(X).forall(Y)] tmp: &uniq gpu.shared [[f64;32];32]
+  ) -[grid: gpu.grid<XY<64,64>,XY<32,8>>]-> () {
+    sched(Y,X) block in grid {
+      sched(Y,X) thread in block {
+        for i in 0..4 {
+          tmp.group_by_row::<32,4>[[thread]][i] =
+            input.group_by_tile::<32,32>.transpose[[block]].group_by_row::<32,4>[[thread]][i] };
+        sync(block);
+        for i in 0..4 {
+          output.group_by_tile::<32,32>[[block]].group_by_row::<32,4>[[thread]][i] =
+            tmp.group_by_row::<32,4>[[thread]][i] } } } }
+  ```),
+) <lst:descend-transpose-example>
 
 #Descend is a holistic programming language for heterogeneous systems comprised of CPU and GPU.
 The physically separated memories of CPU and GPU are reflected in the types of references for which #Descend enforces that they are only dereferenced in the correct execution context.
@@ -281,8 +315,12 @@ This allows expressing GPU algorithms safely, that cannot be described natively 
 
 #smallskip
 
-#set list(indent: 24pt, body-indent: 0pt, marker: place(top+left, dx: -9pt, text(16pt, [•], baseline: -3pt)))
-#show list : it => {
+#set list(indent: 24pt, body-indent: 0pt, marker: place(
+  top + left,
+  dx: -9pt,
+  text(16pt, [•], baseline: -3pt),
+))
+#show list: it => {
   block(above: 1em, below: 1em, it)
 }
 
@@ -297,10 +335,12 @@ We discuss related work and conclude in sections @sec:relatedWork[] and @sec:con
 
 = Challenges of GPU Programming <sec:gpu-programming-difficult>
 
-#text(spacing: 70%)[GPU programming brings a number of challenges, that we group in two areas:
-_1)_ challenges from working with the execution and memory hierarchies of GPUs, such as thousands of threads grouped in blocks accessing various GPU memories; and
-_2)_ challenges from coordinating the heterogeneous system, such as transferring data between CPU and GPU memory.
-Before we discuss each area, we give a brief overview of the traditional GPU programming model established by CUDA.]
+#text(
+  spacing: 70%,
+)[GPU programming brings a number of challenges, that we group in two areas:
+  _1)_ challenges from working with the execution and memory hierarchies of GPUs, such as thousands of threads grouped in blocks accessing various GPU memories; and
+  _2)_ challenges from coordinating the heterogeneous system, such as transferring data between CPU and GPU memory.
+  Before we discuss each area, we give a brief overview of the traditional GPU programming model established by CUDA.]
 
 CUDA is a sophisticated programming language with many advanced features that have been added over years to keep pace with evolving hardware capabilities.
 In this paper, we focus on a subset of the CUDA features to capture the core essence of CUDA and model it in #Descend.
@@ -366,7 +406,7 @@ Views can be composed to enable complex parallel access patterns that are still 
 To avoid data races, CUDA provides various forms of barriers.
 Originally, CUDA provided only barriers for synchronizing threads within the same warp or block.
 We will focus on modelling these barriers in this paper.
-More recent versions of CUDA have added support for grid-wide and partial barriers and 
+More recent versions of CUDA have added support for grid-wide and partial barriers and
 the underlying GPU supports even more sophisticated barriers, such as named and producer-consumer barriers #cite(label("DBLP:conf/ppopp/BauerTA14")).
 To avoid undefined behavior, when using a barrier, each participating thread must reach that barrier.
 Unfortunately, it is easy to violate this requirement, such as for this block-wide barrier:
@@ -466,7 +506,7 @@ However, these also extend to CPU threads.
 The formal type system, introduced in @sec:descend-types, extends references with _memory annotations_  that strictly enforce that memory is only dereferenced in the correct execution context.
 
 #paragraph[Shared Assumptions between CPU and GPU]
-In CUDA---and #{Descend}---when launching a function on the GPU, the host thread specifies the launch configuration, i.e., the number of threads executing the kernel and their grouping into blocks.
+In CUDA---and #{ Descend }---when launching a function on the GPU, the host thread specifies the launch configuration, i.e., the number of threads executing the kernel and their grouping into blocks.
 For GPU functions, there are often implicit assumptions about the number of threads that are going to execute the function as well as the amount of memory that is allocated via the host's memory API.
 But these assumptions are easily violated on either the CPU or GPU side, such as for this GPU function scaling a vector:
 
@@ -524,18 +564,15 @@ The type system uses execution resources to track whether values are owned or in
 For this, we need to be able to syntactically compare execution resources, which is the reason to define them with a formal syntax.
 
 #[
-#show figure: set place(clearance: 1em)
-#fig(
-placement: bottom,
-caption: [Grammar for Execution Resources and Dimensions],
-  {
-    set text(size: 9pt)
-    block(width: 100%,
-          stroke: black + 0.2mm,
-          inset: 4pt,
-      grid(
+  #show figure: set place(clearance: 1em)
+  #fig(
+    placement: bottom,
+    caption: [Grammar for Execution Resources and Dimensions],
+    {
+      set text(size: 9pt)
+      block(width: 100%, stroke: black + 0.2mm, inset: 4pt, grid(
         columns: (1fr, 1fr),
-        align: (top+left, top+right),
+        align: (top + left, top + right),
         gutter: 4pt,
         {
           let di = math.cal[d]
@@ -550,21 +587,32 @@ caption: [Grammar for Execution Resources and Dimensions],
           grid(
             columns: (10%, 10%, 30%, 45%),
             row-gutter: .5em,
-            [$e$], [::=], [],         [Execution Resources:],
-            [], [], [$y$],                      [identifier],
-            [], [], code[`cpu.thread`],           [CPU Thread],
-            [], [], code[`gpu.grid`#sym.chevron.l#di, #di#sym.chevron.r],
-                                              [GPU Grid],
-            [], [], [$e$.#code[`blocks`]#sym.chevron.l c ; #math.overline[\[#eta..#eta\]#sub[d]] #sym.chevron.r],
-                                              [blocks],
-            [], [], [$e$.#code[`warps`]#sym.chevron.l c ; #math.overline[\[#eta..#eta\]] #sym.chevron.r],
-                                              [warps],
-            [], [], [$e$.#code[`threads`]#sym.chevron.l c ; #math.overline[\[#eta..#eta\]#sub[d]] #sym.chevron.r],
-                                              [threads],
-            [], [], [$e$.#code[`forall`]\($d$)],         [forall],
-            [], [], [$e$\[#sym.eta..#sym.eta\]#sub[d]],
-                                              [sub-selection],
-            [d], [::=], [x | y | z],          [Dim-Selector],
+            [$e$], [::=], [], [Execution Resources:],
+            [], [], [$y$], [identifier],
+            [], [], code[`cpu.thread`], [CPU Thread],
+            [],
+            [],
+            code[`gpu.grid`#sym.chevron.l#di, #di#sym.chevron.r],
+            [GPU Grid],
+
+            [],
+            [],
+            [$e$.#code[`blocks`]#sym.chevron.l c ; #math.overline[\[#eta..#eta\]#sub[d]] #sym.chevron.r],
+            [blocks],
+
+            [],
+            [],
+            [$e$.#code[`warps`]#sym.chevron.l c ; #math.overline[\[#eta..#eta\]] #sym.chevron.r],
+            [warps],
+
+            [],
+            [],
+            [$e$.#code[`threads`]#sym.chevron.l c ; #math.overline[\[#eta..#eta\]#sub[d]] #sym.chevron.r],
+            [threads],
+
+            [], [], [$e$.#code[`forall`]\($d$)], [forall],
+            [], [], [$e$\[#sym.eta..#sym.eta\]#sub[d]], [sub-selection],
+            [d], [::=], [x | y | z], [Dim-Selector],
           )
         },
         grid.vline(stroke: black + 0.2mm),
@@ -581,25 +629,36 @@ caption: [Grammar for Execution Resources and Dimensions],
           grid(
             columns: (10%, 10%, 30%, 45%),
             row-gutter: .5em,
-            [#di], [::=], [],                   [Dimensions:],
-            [], [], [#code[`xyz`]#sym.chevron.l #eta, #eta, #eta #sym.chevron.r], [3-dim],
-            [], [], [#code[`xy`]#sym.chevron.l #eta, #eta #sym.chevron.r |
-                     #code[`xz`]#sym.chevron.l #eta, #eta #sym.chevron.r |
-                     #code[`yz`]#sym.chevron.l #eta, #eta #sym.chevron.r], [2-dim],
-            [], [], [#code[`x`]#sym.chevron.l #eta #sym.chevron.r |
-                     #code[`y`]#sym.chevron.l #eta #sym.chevron.r |
-                     #code[`z`]#sym.chevron.l #eta #sym.chevron.r], [1-dim],
-            [#eta], [::=], [],                    [Natrual Numbers:],
-            [], [], [$n$],                          [identifier],
-            [], [], [#math.underline(eta)],       [literal],
-            [], [], [#eta #math.plus.o #eta],[binary operation],
-            [$c$], [::=], [#code[`cond`] | #code[`all`]],         [conditional select],
+            [#di], [::=], [], [Dimensions:],
+            [],
+            [],
+            [#code[`xyz`]#sym.chevron.l #eta, #eta, #eta #sym.chevron.r],
+            [3-dim],
+
+            [],
+            [],
+            [#code[`xy`]#sym.chevron.l #eta, #eta #sym.chevron.r |
+              #code[`xz`]#sym.chevron.l #eta, #eta #sym.chevron.r |
+              #code[`yz`]#sym.chevron.l #eta, #eta #sym.chevron.r],
+            [2-dim],
+
+            [],
+            [],
+            [#code[`x`]#sym.chevron.l #eta #sym.chevron.r |
+              #code[`y`]#sym.chevron.l #eta #sym.chevron.r |
+              #code[`z`]#sym.chevron.l #eta #sym.chevron.r],
+            [1-dim],
+
+            [#eta], [::=], [], [Natrual Numbers:],
+            [], [], [$n$], [identifier],
+            [], [], [#math.underline(eta)], [literal],
+            [], [], [#eta #math.plus.o #eta], [binary operation],
+            [$c$], [::=], [#code[`cond`] | #code[`all`]], [conditional select],
           )
-        }
-      )
-    )
-  }
-) <syn:execs>
+        },
+      ))
+    },
+  ) <syn:execs>
 ]
 
 #let xy(x, y) = $#code[`xy`]#sym.chevron.l#x, #y#sym.chevron.r$
@@ -611,11 +670,11 @@ Identifiers are abstract execution resources.
 The execution resource #code[`cpu.thread`] represents a single thread on the CPU.
 The #code[`gpu.grid`] stores two _dimensions_ $d$ that describe the up to three-dimensional shape of the blocks.
 The size of a dimension is represented as a natural number $eta$ that can either be a constant, a variable, or simple mathematical expressions over natural numbers.
-For example, a two-dimensional grid that consists of $2 times 2$ blocks, where each block consist of $4 times 4$ threads, is represented as: $#code[`gpu.grid`]#sym.chevron.l #xy(2, 2), #xy(4,4) #sym.chevron.r$.
+For example, a two-dimensional grid that consists of $2 times 2$ blocks, where each block consist of $4 times 4$ threads, is represented as: $#code[`gpu.grid`]#sym.chevron.l #xy(2, 2), #xy(4, 4) #sym.chevron.r$.
 To refer to all blocks of the grid we write:
 #v(.5em)
 $
-  #code[`gpu.grid`]#sym.chevron.l #xy(2,2), #xy(4, 4)#sym.chevron.r#code[`.blocks`]#sym.chevron.l#code[`all;`] #code[`xy`]#sym.chevron.l [0..2], [0..2] #sym.chevron.r #sym.chevron.r
+  #code[`gpu.grid`]#sym.chevron.l #xy(2, 2), #xy(4, 4)#sym.chevron.r#code[`.blocks`]#sym.chevron.l#code[`all;`] #code[`xy`]#sym.chevron.l [0..2], [0..2] #sym.chevron.r #sym.chevron.r
 $
 #v(.5em)
 
@@ -627,11 +686,11 @@ This is important when detecting if a synchronization is safe or might lead to a
 
 Using _forall_, we quantify over a dimension, representing, e.g., a slice of blocks sharing the same index in one dimension.
 In a naive matrix-multiplication implementation, each row of blocks within the grid takes ownership over all the rows of the output matrix for which the block's threads compute a result.
-In order to express this, we need a way of referring to each row of blocks separately. 
+In order to express this, we need a way of referring to each row of blocks separately.
 Each row of blocks is represented by quantifying over the #code[`y`]-dimension of blocks:
 #v(.5em)
 $
-  #code[`gpu.grid`]#sym.chevron.l #xy(2,2), #xy(4,4)#sym.chevron.r#`.blocks.forall(y)`
+  #code[`gpu.grid`]#sym.chevron.l #xy(2, 2), #xy(4, 4)#sym.chevron.r#`.blocks.forall(y)`
 $
 #v(.5em)
 
@@ -655,7 +714,7 @@ fn f(...) -[grid: gpu.Grid<XY<2,2>,XY<4,4>>]-> (){
   sched(Y) blockRow in grid.blocks {
     sched(X) block in blockRow {
       split(Y) block.threads at 1 {
-        fstThreadGroup => ... 
+        fstThreadGroup => ...
         sndThreadGroup => ... } } } }
 ```)
 #v(.9em)
@@ -668,7 +727,7 @@ For that we specify the execution resource to schedule over (#code[`grid.blocks`
 #Descend requires scheduling over the outer hierarchy levels completely before further scheduling computations within the inner levels.
 This means, that rows of blocks are not allowed to schedule computations over threads.
 Instead, a row of blocks must schedule the following computations over all blocks in the #code[`x`]-dimension.
-The scheduled identifier #code[`block`] is equivalent to execution resource $#code[`gpu.grid`]#sym.chevron.l#xy(2,2),#xy(4,4)#sym.chevron.r#code[`.forall(y).forall(x)`]$.
+The scheduled identifier #code[`block`] is equivalent to execution resource $#code[`gpu.grid`]#sym.chevron.l#xy(2, 2),#xy(4, 4)#sym.chevron.r#code[`.forall(y).forall(x)`]$.
 Only when scheduling computations within a single block are we allowed to refer to the threads in the block.
 In line 4, each block splits the collection of its threads into two execution resources at index $1$ along the #code[`y`]-dimension.
 #code[`fstThreadGroup`] contains all threads with a thread index less than $1$ in #code[`y`]-dimension.
@@ -676,7 +735,7 @@ In line 4, each block splits the collection of its threads into two execution re
 The identifier #code[`fstThreadGroup`], is equivalent to the following execution resource:
 #v(.5em)
 $
-  #`gpu.grid`#sym.chevron.l#xy(2,2),#xy(4,4)#sym.chevron.r#`.blocks.forall(y).forall(x).threads` [0..1]_#`y`
+  #`gpu.grid`#sym.chevron.l#xy(2, 2),#xy(4, 4)#sym.chevron.r#`.blocks.forall(y).forall(x).threads` [0..1]_#`y`
 $
 #v(.5em)
 
@@ -688,62 +747,55 @@ _3)_ they keep track of dimensions and sizes that are used in the code generatio
 == Place Expressions and Views <sec:place-expressions>
 To reason about memory locations and safe memory accesses we define _Place Expressions_ and _Views_.
 
-#fig(placement: top,
-caption: [Grammar for Place Expressions],
-  {
-    set text(size: 9pt)
-    block(width: 100%,
-          stroke: black + 0.2mm,
-          inset: 6pt,
-      grid(
-        columns: (1fr, 1fr),
-        align: (top+right, top+right),
-        gutter: 10pt,
-        {
-          show grid.cell: it => {
-            if it.x != 3 {
-              align(left)[$it$]
-            } else {
-              align(right, text(fill: gray, style: "italic", it))
-            }
-          }
-          grid(
-            columns: (10%, 10%, 30%, 45%),
-            row-gutter: .5em,
-            [p], [::=], [], [Place Expressions:],
-            [], [], [x], [variable],
-            [], [], [p`.fst` | $p$.`snd`], [projections],
-            [], [], [$ast.op$#h(-1pt)p], [dereference],
-            [], [], [p[$eta$]], [index],
-            [], [], [p$bracket.l.stroked e bracket.r.stroked$], [select],
-            [], [], [$p.v$], [view],
-          )
-        },
-        grid.vline(stroke: black + 0.2mm),
-        {
-          show grid.cell: it => {
-            if it.x != 3 {
-              align(left, it)
-            } else {
-              align(right, text(fill: gray, style: "italic", it))
-            }
-          }
-          grid(
-            columns: (10%, 10%, 30%, 45%),
-            row-gutter: .5em,
-            [v], [::=], [], [Views],
-            [], [], [`group`::$#sym.chevron.l eta #sym.chevron.r$], [],
-            [], [], [`take_left`::$#sym.chevron.l eta #sym.chevron.r$], [],
-            [], [], [`take_right`::$#sym.chevron.l eta #sym.chevron.r$], [],
-            [], [], [`transpose`], [],
-            [], [], [`reverse`], [],
-            [], [], [`map`($v$)], [],
-          )
+#fig(placement: top, caption: [Grammar for Place Expressions], {
+  set text(size: 9pt)
+  block(width: 100%, stroke: black + 0.2mm, inset: 6pt, grid(
+    columns: (1fr, 1fr),
+    align: (top + right, top + right),
+    gutter: 10pt,
+    {
+      show grid.cell: it => {
+        if it.x != 3 {
+          align(left)[$it$]
+        } else {
+          align(right, text(fill: gray, style: "italic", it))
         }
+      }
+      grid(
+        columns: (10%, 10%, 30%, 45%),
+        row-gutter: .5em,
+        [p], [::=], [], [Place Expressions:],
+        [], [], [x], [variable],
+        [], [], [p`.fst` | $p$.`snd`], [projections],
+        [], [], [$ast.op$#h(-1pt)p], [dereference],
+        [], [], [p[$eta$]], [index],
+        [], [], [p$bracket.l.stroked e bracket.r.stroked$], [select],
+        [], [], [$p.v$], [view],
       )
-    )
-  }
-) <syn:pl-expr>
+    },
+    grid.vline(stroke: black + 0.2mm),
+    {
+      show grid.cell: it => {
+        if it.x != 3 {
+          align(left, it)
+        } else {
+          align(right, text(fill: gray, style: "italic", it))
+        }
+      }
+      grid(
+        columns: (10%, 10%, 30%, 45%),
+        row-gutter: .5em,
+        [v], [::=], [], [Views],
+        [], [], [`group`::$#sym.chevron.l eta #sym.chevron.r$], [],
+        [], [], [`take_left`::$#sym.chevron.l eta #sym.chevron.r$], [],
+        [], [], [`take_right`::$#sym.chevron.l eta #sym.chevron.r$], [],
+        [], [], [`transpose`], [],
+        [], [], [`reverse`], [],
+        [], [], [`map`($v$)], [],
+      )
+    },
+  ))
+}) <syn:pl-expr>
 
 #paragraph[Place Expressions]
 Rust introduces the concept of a _place expression_ as unique names for a memory object.
@@ -792,35 +844,37 @@ View `transpose` transposes a two-dimensional array and `reverse` reverses the o
 Finally, `map` applies a view to each element of a multidimensional array.
 
 
-#fig(placement: top,
-caption: [Data owned by threads during the upsweep phase of scan algorithm],
-  grid( columns: (40%, 60%),
-        align: (horizon+right, top+left),
-        gutter: 10pt,
-        {
-  descendCode(text-style: (font: ttFont, size: 7pt, spacing: 100%), ```rust
-for k in [4, 2, 1] {
-  sync(block);
-  split(X) k block.threads {
-    active => sched thread in active {
-      let myBorrow = &uniq
-        (*arr).group::<8/k>[[thread]];
-      (*myBorrow)[8/k-1] =
-          (*myBorrow)[8/k-1]
-        + (*myBorrow)[4/k-1];
+#fig(
+  placement: top,
+  caption: [Data owned by threads during the upsweep phase of scan algorithm],
+  grid(
+    columns: (40%, 60%),
+    align: (horizon + right, top + left),
+    gutter: 10pt,
+    {
+      descendCode(text-style: (font: ttFont, size: 7pt, spacing: 100%), ```rust
+      for k in [4, 2, 1] {
+        sync(block);
+        split(X) k block.threads {
+          active => sched thread in active {
+            let myBorrow = &uniq
+              (*arr).group::<8/k>[[thread]];
+            (*myBorrow)[8/k-1] =
+                (*myBorrow)[8/k-1]
+              + (*myBorrow)[4/k-1];
+          },
+          inactive => { () }
+        }
+      }
+      ```)
     },
-    inactive => { () }
-  }
-}
-```)
-        },
-    image(width: 90%, "tex/img/Upsweap.svg")
-  )
+    image(width: 90%, "tex/img/Upsweap.svg"),
+  ),
 ) <fig:upsweep>
 
 @fig:upsweep, shows an example of how views are used to control which thread in a block takes ownership over array elements during the upsweep phase of a work-efficient block-wide scan algorithm.
 The code on the left shows an implementation of the upsweep phase in #Descend.
-The graphic on the right shows the individual loop iterations from the bottom to the top. 
+The graphic on the right shows the individual loop iterations from the bottom to the top.
 The dark shaded areas show which array elements each thread has access to in each iteration.
 The arrows depict the data flow of the computation showing that each thread only performs reads and writes within the section of the array they have exclusive access to.
 
@@ -929,7 +983,7 @@ unsafe &shrd (*(*graph).node_data)[dst]
 
 #parIndent Without `unsafe` the above line would not type check, as `dst` is not known statically when checking that the index is within the range of the array.
 The SSSP implementation uses a highly optimized worklist to track nodes whose distances must be (re-)computed.
-To avoid data races on this worklist while still being efficient, the implementation utilizes CUDA's weak memory model. 
+To avoid data races on this worklist while still being efficient, the implementation utilizes CUDA's weak memory model.
 This use of atomics goes beyond what can currently be expressed in safe #Descend.
 Using `unsafe` we can write inline CUDA code to call directly into the existing worklist CUDA library.
 `Unsafe` code lacks the strong safety guarantees and must be used with caution, but it greatly increases the usefulness of #Descend while we gradually work on increasing the expressiveness of safe code.
@@ -997,72 +1051,66 @@ A technical report with the full type system of #Descend is available at https:/
 #let refop(x, y, z) = $\& #x space #y space #z$
 #let idx(x, y) = $#x#`[`#y#`]`$
 #let seq(x, y) = $#x space ; space #y$
-#let forNat(n, ns, body) = $#`for` space #n space #`in` space #ns space #Set(body)$
+#let forNat(n, ns, body) = {
+  $#`for` space #n space #`in` space #ns space #Set(body)$
+}
 #let whileStmt(c, body) = $#`while` space #c space #Set(body)$
 #let ifelseStmt(c, x, y) = $#`if` space #c space #Set(x) #`else` #Set(y)$
 
 #[
-#show figure: set place(clearance: 1.5em)
-#fig(placement: top,
-gap: .5em,
-caption: [Formal syntax of #Descend terms],
-  {
+  #show figure: set place(clearance: 1.5em)
+  #fig(placement: top, gap: .5em, caption: [Formal syntax of #Descend terms], {
     set text(size: 9pt)
-    block(width: 100%,
-          stroke: black + 0.2mm,
-          inset: 5pt,
-      grid(
-        columns: (1fr, 1fr),
-        align: (top+right, top+right),
-        gutter: 10pt,
-        {
-          show grid.cell: it => {
-            if it.x != 3 {
-              align(left)[$it$]
-            } else {
-              align(right, text(fill: gray, style: "italic", size: 8pt, it))
-            }
+    block(width: 100%, stroke: black + 0.2mm, inset: 5pt, grid(
+      columns: (1fr, 1fr),
+      align: (top + right, top + right),
+      gutter: 10pt,
+      {
+        show grid.cell: it => {
+          if it.x != 3 {
+            align(left)[$it$]
+          } else {
+            align(right, text(fill: gray, style: "italic", size: 8pt, it))
           }
-          grid(
-            columns: (10%, 10%, 30%, 45%),
-            row-gutter: .5em,
-            [t], [::=], [], [Term:],
-            [], [], [$underline(space.hair l space.hair)$], [literal],
-            [], [], [$unop(t) | binop(t, t)$], [unary & binary operation],
-            [], [], [$p$], [place expression],
-            [], [], [$refop(r, omega, p)$], [reference/borrow],
-            [], [], [$p = t$], [assignment],
-            [], [], [$forNat(n, eta..eta, t)$], [static for-loop],
-            [], [], [$whileStmt(t, t)$], [while-loop],
-            [], [], [$ifelseStmt(t, t, t)$], [if-else],
-            [], [], [$seq(t, t)$], [sequence],
-          )
-        },
-        grid.vline(stroke: black + 0.2mm),
-        {
-          show grid.cell: it => {
-            if it.x != 3 {
-              align(left, it)
-            } else {
-              align(right, text(fill: gray, style: "italic", it))
-            }
-          }
-          grid(
-            columns: (10%, 10%, 30%, 45%),
-            row-gutter: .5em,
-            [v], [::=], [], [Views],
-            [], [], [`group`::$#sym.chevron.l eta #sym.chevron.r$], [],
-            [], [], [`take_left`::$#sym.chevron.l eta #sym.chevron.r$], [],
-            [], [], [`take_right`::$#sym.chevron.l eta #sym.chevron.r$], [],
-            [], [], [`transpose`], [],
-            [], [], [`reverse`], [],
-            [], [], [`map`($v$)], [],
-          )
         }
-      )
-    )
-  }
-) <fig:syn-terms>
+        grid(
+          columns: (10%, 10%, 30%, 45%),
+          row-gutter: .5em,
+          [t], [::=], [], [Term:],
+          [], [], [$underline(space.hair l space.hair)$], [literal],
+          [], [], [$unop(t) | binop(t, t)$], [unary & binary operation],
+          [], [], [$p$], [place expression],
+          [], [], [$refop(r, omega, p)$], [reference/borrow],
+          [], [], [$p = t$], [assignment],
+          [], [], [$forNat(n, eta..eta, t)$], [static for-loop],
+          [], [], [$whileStmt(t, t)$], [while-loop],
+          [], [], [$ifelseStmt(t, t, t)$], [if-else],
+          [], [], [$seq(t, t)$], [sequence],
+        )
+      },
+      grid.vline(stroke: black + 0.2mm),
+      {
+        show grid.cell: it => {
+          if it.x != 3 {
+            align(left, it)
+          } else {
+            align(right, text(fill: gray, style: "italic", it))
+          }
+        }
+        grid(
+          columns: (10%, 10%, 30%, 45%),
+          row-gutter: .5em,
+          [v], [::=], [], [Views],
+          [], [], [`group`::$#sym.chevron.l eta #sym.chevron.r$], [],
+          [], [], [`take_left`::$#sym.chevron.l eta #sym.chevron.r$], [],
+          [], [], [`take_right`::$#sym.chevron.l eta #sym.chevron.r$], [],
+          [], [], [`transpose`], [],
+          [], [], [`reverse`], [],
+          [], [], [`map`($v$)], [],
+        )
+      },
+    ))
+  }) <fig:syn-terms>
 ]
 
 

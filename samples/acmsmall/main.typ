@@ -6,46 +6,55 @@
   format: "acmsmall",
   title: "The Name of the Title is Hope",
   authors: {
-  let clarityInstitute = (
+    let clarityInstitute = (
       institution: "Institute for Clarity in Documentation",
       streetaddress: "P.O. Box 1212",
       city: "Dublin",
       state: "Ohio",
       country: "USA",
-      postcode: "43017-6221")
-  let thorvaldGroup = (
-        institution: "The Thørväld Group",
-        streetaddress: "The Thørväld Circle",
-        city: "Hekla",
-        country: "Iceland")
-  (
+      postcode: "43017-6221",
+    )
+    let thorvaldGroup = (
+      institution: "The Thørväld Group",
+      streetaddress: "The Thørväld Circle",
+      city: "Hekla",
+      country: "Iceland",
+    )
     (
-      name: "Ben Trovato",
-      email: "trovato@corporation.com",
-      orcid: "1234-5678-9012",
-      affiliation: clarityInstitute),
-    (
-      name: "G.K.M. Tobin",
-      email: "webmaster@marysville-ohio.com",
-      affiliation: clarityInstitute),
-    (
-      name: "Lars Thørväld",
-      email: "larst@affiliation.org",
-      affiliation: thorvaldGroup),
-    (
-      name: "Valerie Béranger",
-      affiliation: (
-        institution: "Inria Paris-Rocquencourt",
-        city: "Rocquencourt",
-        country: "France")),
-    (
-      name: "Aparna Patel",
-      affiliation: (
-        institution: "Rajiv Gandhi University",
-        streetaddress: "Rono-Hills",
-        city: "Doimukh",
-        state: "Arunachal Pradesh",
-        country: "India")),
+      (
+        name: "Ben Trovato",
+        email: "trovato@corporation.com",
+        orcid: "1234-5678-9012",
+        affiliation: clarityInstitute,
+      ),
+      (
+        name: "G.K.M. Tobin",
+        email: "webmaster@marysville-ohio.com",
+        affiliation: clarityInstitute,
+      ),
+      (
+        name: "Lars Thørväld",
+        email: "larst@affiliation.org",
+        affiliation: thorvaldGroup,
+      ),
+      (
+        name: "Valerie Béranger",
+        affiliation: (
+          institution: "Inria Paris-Rocquencourt",
+          city: "Rocquencourt",
+          country: "France",
+        ),
+      ),
+      (
+        name: "Aparna Patel",
+        affiliation: (
+          institution: "Rajiv Gandhi University",
+          streetaddress: "Rono-Hills",
+          city: "Doimukh",
+          state: "Arunachal Pradesh",
+          country: "India",
+        ),
+      ),
       (
         name: "Huifen Chan",
         affiliation: (
@@ -53,7 +62,9 @@
           streetaddress: "30 Shuangqing Rd",
           city: "Haidian Qu",
           state: "Beijing Shi",
-          country: "China")),
+          country: "China",
+        ),
+      ),
       (
         name: "Charles Palmer",
         email: "cpalmer@prl.com",
@@ -63,19 +74,25 @@
           city: "San Antonio",
           state: "Texas",
           country: "USA",
-          postcode: "78229")),
+          postcode: "78229",
+        ),
+      ),
       (
         name: "John Smith",
         email: "jsmith@affiliation.org",
-        affiliation: thorvaldGroup),
+        affiliation: thorvaldGroup,
+      ),
       (
         name: "Julius P. Kumquat",
         email: "jpkumquat@consortium.net",
         affiliation: (
           institution: "The Kumquat Consortium",
           // city: "New York", // disabled so that this fits onto one page ...
-          country: "USA"))
-  )},
+          country: "USA",
+        ),
+      ),
+    )
+  },
   shortauthors: "Trovato et al.",
   abstract: [
     A clear and well-documented Typst document is presented as an

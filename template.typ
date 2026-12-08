@@ -8,12 +8,17 @@
 #let medskipamount = bigskipamount / 2
 #let smallskipamount = medskipamount / 2
 
-#let ACMPurple    = cmyk( 55%, 100%, 0%, 15%)
-#let ACMDarkBlue  = cmyk(100%,  58%, 0%, 21%)
+#let ACMPurple = cmyk(55%, 100%, 0%, 15%)
+#let ACMDarkBlue = cmyk(100%, 58%, 0%, 21%)
 
 #let sf(body) = text(font: sfFont, body)
 
-#let dbBlock(color, content) = block(fill: color, above: 0pt, below: 0pt, content)
+#let dbBlock(color, content) = block(
+  fill: color,
+  above: 0pt,
+  below: 0pt,
+  content,
+)
 
 #let parIndentAmount = 9.5pt
 #let parIndent = h(parIndentAmount)
@@ -31,7 +36,7 @@
   // Currently supported formats are:
   //  - acmsmall
   format: "acmsmall",
-  
+
   // Title, subtitle, authors, abstract, ACM ccs, keywords
   title: "Title",
   subtitle: none,
@@ -40,15 +45,30 @@
   shortauthors: none,
   abstract: none,
   ccs: (
-    ([Do Not Use This Code], (
+    (
+      [Do Not Use This Code],
+      (
         (500, [Generate the Correct Terms for Your Paper]),
         (300, [Generate the Correct Terms for Your Paper]),
         (100, [Generate the Correct Terms for Your Paper]),
-        (100, [Generate the Correct Terms for Your Paper]))),
+        (100, [Generate the Correct Terms for Your Paper]),
+      ),
+    ),
   ),
-  keywords:
-    ("Do", "not", "Us", "This", "Code", "Put", "the",
-     "Correct", "Terms", "for", "Your", "Paper"),
+  keywords: (
+    "Do",
+    "not",
+    "Us",
+    "This",
+    "Code",
+    "Put",
+    "the",
+    "Correct",
+    "Terms",
+    "for",
+    "Your",
+    "Paper",
+  ),
 
   // acm journal
   acmJournal: none,
@@ -66,17 +86,17 @@
   copyrightYear: 2023,
 
   // paper's content
-  body
+  body,
 ) = {
   let journal = if acmJournal == "JACM" {
     (
       name: "Journal of the ACM",
-      nameShort: "J. ACM"
+      nameShort: "J. ACM",
     )
   } else if acmJournal == "PACMPL" {
     (
       name: "Proceedings of the ACM on Programming Languages",
-      nameShort: "Proc. ACM Program. Lang."
+      nameShort: "Proc. ACM Program. Lang.",
     )
   } else {
     none
@@ -94,7 +114,7 @@
     "September",
     "October",
     "November",
-    "December"
+    "December",
   ).at(month - 1)
 
   let _authors = {
@@ -108,16 +128,28 @@
           a.insert("affiliation", author_or_group.affiliation)
           list.push(a)
         }
-      // or single author ...
+        // or single author ...
       } else {
         list.push(author_or_group)
       }
     }
 
-    assert(list.all(author => "name" in author.keys()), message: "all authors need a name")
-    assert(list.all(author => "email" in author.keys()), message: "all authors need an email")
-    assert(list.all(author => "orcid" in author.keys()), message: "all authors need an orcid")
-    assert(list.all(author => "affiliation" in author.keys()), message: "all authors need an affiliation")
+    assert(
+      list.all(author => "name" in author.keys()),
+      message: "all authors need a name",
+    )
+    assert(
+      list.all(author => "email" in author.keys()),
+      message: "all authors need an email",
+    )
+    assert(
+      list.all(author => "orcid" in author.keys()),
+      message: "all authors need an orcid",
+    )
+    assert(
+      list.all(author => "affiliation" in author.keys()),
+      message: "all authors need an affiliation",
+    )
 
     list
   }
@@ -150,14 +182,14 @@
 
   // Configure the page.
   set page(
-    width:  6.75in,
+    width: 6.75in,
     height: 10in,
     margin: (
-        top:    58pt + 30pt,
-        bottom: 39pt + 24pt,
-        left:   46pt,
-        right:  46pt
-      ),
+      top: 58pt + 30pt,
+      bottom: 39pt + 24pt,
+      left: 46pt,
+      right: 46pt,
+    ),
     header: context {
       set text(size: 8pt, font: sfFont)
       let (currentpage,) = counter(page).get()
@@ -167,7 +199,7 @@
           #stack(
             block(
               height: 10pt,
-              width: 100%, 
+              width: 100%,
               if calc.rem(currentpage, 2) == 0 [
                 #acmArticlePage
                 #h(1fr)
@@ -176,9 +208,9 @@
                 #shorttitle
                 #h(1fr)
                 #acmArticlePage
-              ]
+              ],
             ),
-            block(height: 20pt, width: 100%)
+            block(height: 20pt, width: 100%),
           )
         ]
       } else {
@@ -190,27 +222,27 @@
       set text(size: 8pt)
       let (currentpage,) = counter(page).get()
       let currentfooting = [
-          #journal.nameShort,
-          Vol. #acmVolume,
-          No. #acmNumber,
-          Article #acmArticle.
-          Publication date: #displayMonth(acmMonth) #acmYear.
-        ]
+        #journal.nameShort,
+        Vol. #acmVolume,
+        No. #acmNumber,
+        Article #acmArticle.
+        Publication date: #displayMonth(acmMonth) #acmYear.
+      ]
       block(
         height: 24pt,
         width: 100%,
         if calc.rem(currentpage, 2) == 0 {
           align(bottom + left, currentfooting)
-          } else {
+        } else {
           align(bottom + right, currentfooting)
-          }
+        },
       )
     },
     footer-descent: 0%,
   )
 
   set text(font: mainFont, size: 10pt, spacing: 80%)
-  
+
   // set titlepage
   {
     set par(justify: true, leading: 0.555555em, spacing: 0pt)
@@ -228,12 +260,14 @@
           author.name
         } else {
           link("https://orcid.org/" + author.orcid, author.name)
-        }
+        },
       ))]
-      let displayAuthors(authors) = authors.map(displayAuthor).join(", ", last: " and ")
+      let displayAuthors(authors) = authors
+        .map(displayAuthor)
+        .join(", ", last: " and ")
 
       let displayAffiliation(affiliation) = [,#text(font: mainFont, size: 9pt)[
-        #affiliation.institution, #affiliation.country]\
+          #affiliation.institution, #affiliation.country]\
       ]
       par(leading: 5.7pt, spacing: 0pt, {
         for author_or_group in authors {
@@ -242,7 +276,7 @@
           if (author_group != none) {
             displayAuthors(author_group)
             displayAffiliation(author_or_group.affiliation)
-          // or single author ...
+            // or single author ...
           } else {
             displayAuthor(author_or_group)
             displayAffiliation(author_or_group.affiliation)
@@ -255,29 +289,27 @@
     if abstract != none {
       set par(justify: true, spacing: 0.555555em, first-line-indent: 9.7pt)
       set text(size: 9pt)
-      block(above: 0pt, below: 10.7pt,
-        block(abstract))
+      block(above: 0pt, below: 10.7pt, block(abstract))
     }
 
     // Display CSS concepts:
     if ccs != none {
-      block(width: 100%, above: 0pt, below: 9.5pt,
-        par(text(size: 9pt, spacing: 60%)[CCS Concepts: #{
+      block(width: 100%, above: 0pt, below: 9.5pt, par(text(
+        size: 9pt,
+        spacing: 60%,
+      )[CCS Concepts: #{
           ccs.fold((), (acc, concept) => {
             acc + ([
               #box(baseline: -50%, circle(radius: 1.25pt, fill: black))
               #strong(concept.at(0))
               #sym.arrow.r
-              #{concept.at(1).fold((), (acc, subconcept) => {
-                  acc + (if subconcept.at(0) >= 500 {
-                    [ *#subconcept.at(1)*]
-                  } else if subconcept.at(0) >= 300 {
-                    [ _#subconcept.at(1)_]
-                  } else {
-                    [ #subconcept.at(1)]
-                  }, )
-                }).join(";")
-              }],)
+              #{ concept.at(1).fold((), (acc, subconcept) => {
+                acc + (if subconcept.at(0) >= 500 {
+                  [ *#subconcept.at(1)*]
+                } else if subconcept.at(0) >= 300 {
+                  [ _#subconcept.at(1)_]
+                } else { [ #subconcept.at(1)] },)
+              }).join(";") }],)
           }).join(";")
           "."
         }]))
@@ -285,14 +317,14 @@
 
     // Display keywords
     if keywords != none {
-      block(width: 100%, above: 0pt, below: 10pt,
-        par(text(size: 9pt)[
-          Additional Key Words and Phrases: #keywords.join(", ")]))
+      block(width: 100%, above: 0pt, below: 10pt, par(text(size: 9pt)[
+        Additional Key Words and Phrases: #keywords.join(", ")]))
     }
 
     // Display ACM reference format
-    block(width: 100%, above: 0pt, below: 0pt,
-      par(leading: 0.5em, text(size: 9pt, context [
+    block(width: 100%, above: 0pt, below: 0pt, par(leading: 0.5em, text(
+      size: 9pt,
+      context [
         #strong[ACM Reference Format:]\
         #_authors.map(author => author.name).join(", ", last: " and ").
         #acmYear.
@@ -301,13 +333,17 @@
         #acmVolume,
         #acmNumber,
         Article #acmArticle (#displayMonth(acmMonth) #acmYear),
-        #counter(page).display((..nums) => [
-          #link((page: nums.pos().last(), x:0pt, y:0pt))[#nums.pos().last()]
-          page#if(nums.pos().last() > 1) { [s] }.
-        ],both: true)
+        #counter(page).display(
+          (..nums) => [
+            #link((page: nums.pos().last(), x: 0pt, y: 0pt))[#nums.pos().last()]
+            page#if (nums.pos().last() > 1) { [s] }.
+          ],
+          both: true,
+        )
         #link("https://doi.org/" + acmDOI)
-      ])))
-    
+      ],
+    )))
+
     // place footer
     set text(size: 8pt)
     set par(leading: 0.6em)
@@ -315,40 +351,35 @@
       #line(length: 100%, stroke: 0.4pt + black)
       #v(.5em)
       #par(spacing: 0pt)[
-      #if authors.len() == 1 [Author's] else [Authors']
-      Contact Information: #{
-        let displayAuthor(author) = [#if (author.orcid == none) {
-          author.name
-        } else {
-          link("https://orcid.org/" + author.orcid, author.name)
-        }]
-        let displayEmail(author) = [#{
-          if author.at("email", default: none) != none [, #author.email]
-        }]
-        let displayAuthors(authors) = authors.map(displayAuthor).join("; ")
-        let displayAffiliation(affiliation) = [#{
-          if affiliation.at("institution", default: none) != none [, #affiliation.institution]
-          if affiliation.at("city", default: none) != none [, #affiliation.city]
-          if affiliation.at("state", default: none) != none [, #affiliation.state]
-          if affiliation.at("country", default: none) != none [, #affiliation.country]
-        }]
+        #if authors.len() == 1 [Author's] else [Authors']
+        Contact Information: #{
+          let displayAuthor(author) = [#if (author.orcid == none) {
+            author.name
+          } else { link("https://orcid.org/" + author.orcid, author.name) }]
+          let displayEmail(author) = [#{
+            if author.at("email", default: none) != none [, #author.email]
+          }]
+          let displayAuthors(authors) = authors.map(displayAuthor).join("; ")
+          let displayAffiliation(affiliation) = [#{
+            if affiliation.at("institution", default: none) != none [, #affiliation.institution]
+            if affiliation.at("city", default: none) != none [, #affiliation.city]
+            if affiliation.at("state", default: none) != none [, #affiliation.state]
+            if affiliation.at("country", default: none) != none [, #affiliation.country]
+          }]
 
-        let output = ()
-        for author_or_group in authors {
-          // either author group ...
-          let author_group = author_or_group.at("authors", default: none)
-          if (author_group != none) {
-            output.push(displayAuthors(author_group) +
-              displayAffiliation(author_or_group.affiliation))
-          // or single author ...
-          } else {
-            output.push(displayAuthor(author_or_group) +
-              displayAffiliation(author_or_group.affiliation) +
-              displayEmail(author_or_group))
+          let output = ()
+          for author_or_group in authors {
+            // either author group ...
+            let author_group = author_or_group.at("authors", default: none)
+            if (author_group != none) {
+              output.push(displayAuthors(author_group) + displayAffiliation(author_or_group.affiliation))
+              // or single author ...
+            } else {
+              output.push(displayAuthor(author_or_group) + displayAffiliation(author_or_group.affiliation) + displayEmail(author_or_group))
+            }
           }
-        }
-        output.join("; ") + [.]
-      }]
+          output.join("; ") + [.]
+        }]
       #v(1.1em)
       #line(length: 100%, stroke: 0.4pt + black)
       #v(.5em)
@@ -393,17 +424,17 @@
     justify: true,
     leading: 5.35pt,
     first-line-indent: parIndentAmount,
-    spacing: 5.35pt)
+    spacing: 5.35pt,
+  )
 
   show figure.caption: it => {
     set text(size: 9pt, font: sfFont, spacing: 95%)
-    align(center,
-      stack(dir: ltr,
-        [#it.supplement~#context it.counter.display(it.numbering).],
-        h(.5em),
-        it.body
-      )
-    )
+    align(center, stack(
+      dir: ltr,
+      [#it.supplement~#context it.counter.display(it.numbering).],
+      h(.5em),
+      it.body,
+    ))
   }
   show figure: set place(clearance: 3.1em)
 
