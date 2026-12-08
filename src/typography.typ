@@ -129,17 +129,10 @@
 /// reproduces exact TeX baseline-to-baseline transitions between blocks.
 #let tex-vspace(leading, skip) = leading + skip
 
-/// The active format's skips; set by `acmart()`. Defaults to the 10pt formats.
-#let acm-skips = state("acm-skips", skips-for(tex-pt(12)))
-
-// Skip amounts for the 10pt formats (kept for compatibility) and format-aware helpers.
+// Skip amounts for the 10pt formats (kept for compatibility).
 #let bigskipamount = skips-for(tex-pt(12)).big
 #let medskipamount = skips-for(tex-pt(12)).med
 #let smallskipamount = skips-for(tex-pt(12)).small
-
-#let smallskip = context v(acm-skips.get().small)
-#let mediumskip = context v(acm-skips.get().med)
-#let bigskip = context v(acm-skips.get().big)
 
 #let sf(body) = text(font: sf-font, body)
 
