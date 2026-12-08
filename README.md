@@ -28,5 +28,5 @@ Use the provided `just` recipes (all accept an optional sample name, defaulting 
 - `just compile [sample]` — compile `samples/<sample>/main.typ`
 - `just typst [sample]` — watch and recompile `samples/<sample>/main.typ`
 - `just latex [sample]` — watch and recompile `samples/<sample>/tex/main.tex`
-- `just diff [sample]` — regenerate `samples/<sample>/diff.pdf` when `main.pdf` changes
-- `just watch [sample]` — run `typst` and `diff` in parallel
+- `just diff [sample]` — compile and generate `samples/<sample>/diff.pdf`
+- `just watch [sample]` — watch sources and regenerate `samples/<sample>/diff.pdf`

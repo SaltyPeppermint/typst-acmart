@@ -17,60 +17,46 @@
       let
         pkgs = import nixpkgs { inherit system; };
 
-        fonts = with pkgs; [
-          inconsolata
-          libertine
-          libertinus
-          lmodern
-        ];
+        mkDevShell =
+          extraPackages:
+          pkgs.mkShell {
+            packages =
+              (with pkgs; [
+                typst
+                typstyle
+                diff-pdf
+                watchexec
+                just
+                prek
+                nil
+                nixfmt
+                deadnix
+                statix
+              ])
+              ++ extraPackages;
 
-        commonPackages =
-          (with pkgs; [
-            typst
-            typstyle
-            diff-pdf
-            watchexec
-            just
-            prek
-            nil
-            nixd
-            nixfmt
-            deadnix
-            statix
-          ])
-          ++ fonts
-          ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-            pkgs.xvfb-run
-          ];
-
-        fontEnv = {
-          FONTCONFIG_FILE = pkgs.makeFontsConf {
-            fontDirectories = fonts;
+            TYPST_FONT_PATHS = pkgs.lib.makeSearchPath "share/fonts" (
+              with pkgs;
+              [
+                inconsolata
+                libertine
+                libertinus
+                lmodern
+              ]
+            );
           };
-          TYPST_FONT_PATHS = pkgs.lib.makeSearchPath "share/fonts" fonts;
-        };
       in
       {
         formatter = pkgs.nixfmt;
 
         devShells = {
-          default = pkgs.mkShell (
-            fontEnv
-            // {
-              packages = commonPackages;
-            }
-          );
-
-          latex = pkgs.mkShell (
-            fontEnv
-            // {
-              packages =
-                commonPackages
-                ++ (with pkgs; [
-                  texliveFull
-                  python3Packages.pygments
-                ]);
-            }
+          default = mkDevShell [ ];
+          latex = mkDevShell (
+            with pkgs;
+            [
+              texliveFull
+              python3Packages.pygments
+            ]
           );
         };
       }
