@@ -1,6 +1,12 @@
 acmart-primary/*.fdb_latexmk
 acmart-primary/*.fls
 
+# Generated PDFs (keep source figure PDFs under tex/img/ tracked)
+diff.pdf
+samples/*/main.pdf
+samples/*/diff.pdf
+samples/*/tex/main.pdf
+
 # direnv / Nix
 .direnv/
 result

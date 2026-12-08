@@ -2,24 +2,27 @@
 default:
     just --list
 
-ours := "sample-typst-descend-pldi"
+default_sample := "descend-pldi"
+
+# compile typst file
+compile sample=default_sample:
+    typst compile --root . samples/{{ sample }}/main.typ
 
 # watch typst file
-typst:
-    typst watch {{ ours }}.typ --font-path=./fonts
+typst sample=default_sample:
+    typst watch --root . samples/{{ sample }}/main.typ
 
 # watch latex file
-latex:
-    (cd sample-descend-pldi-paper; latexmk -lualatex -pvc main.tex)
+latex sample=default_sample:
+    (cd samples/{{ sample }}/tex; latexmk -lualatex -pvc main.tex)
 
 # diff the pdfs
-diff:
-    watchexec --watch {{ ours }}.pdf "diff-pdf --output-diff=diff.pdf sample-descend-pldi-paper/main.pdf {{ ours }}.pdf || true"
+diff sample=default_sample:
+    watchexec --watch samples/{{ sample }}/main.pdf "diff-pdf --output-diff=samples/{{ sample }}/diff.pdf samples/{{ sample }}/tex/main.pdf samples/{{ sample }}/main.pdf || true"
 
-# run `typst` and `watch` recipes in parallel
-watch:
-    just parallog typst diff
-
+# run `typst` and `diff` recipes in parallel
+watch sample=default_sample:
+    just parallog "typst {{ sample }}" "diff {{ sample }}"
 
 # utility for running multiple recipes in parallel
 [positional-arguments]
@@ -35,4 +38,3 @@ parallog +args:
         shift
     done
     wait -n
-

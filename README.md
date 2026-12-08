@@ -1,17 +1,32 @@
 # typst-acmart
 
-Typst template mimicking acmart latex class
+Typst template mimicking the `acmart` LaTeX class.
+
+# Repository Layout
+
+- `template.typ` — main Typst template
+- `samples/<name>/` — sample papers for visual comparison against LaTeX
+  - `main.typ` — Typst version of the sample
+  - `tex/` — LaTeX reference sources (optional)
 
 # Development
 
-A `diff.pdf` is generated for every commit to show the differences between `sample-acmsmall.pdf` and `sample-typst-acmsmall.pdf`.
+To acquire all dependencies (including fonts, `typst`, `diff-pdf`, `just`, `watchexec`, and `prek`), enter the Nix dev shell:
 
-For a faster feedback loop, you may use the provided `just watch` recipe which will update `diff.pdf` whenever `sample-typst-acmsmall.typ` is changed. To acquire all the necessary dependencies, a `flake.nix` is provided. If you use `nix`, run `nix develop` to enter the `devShell` with all dependencies. Otherwise, install them manually:
+```sh
+nix develop
+```
 
-- `typst`
-- `diff-pdf` (https://github.com/vslavik/diff-pdf)
-- `just` (https://github.com/casey/just/)
-- `watchexec` (https://github.com/watchexec/watchexec)
-- Libertine fonts
+If you also want to rebuild the LaTeX reference PDFs (`just latex`), use the `latex` shell:
 
-Once the dependencies are installed, run `just watch` and open `diff.pdf` in a PDF viewer that's able to update the view when the file changes.
+```sh
+nix develop .#latex
+```
+
+Use the provided `just` recipes (all accept an optional sample name, defaulting to `descend-pldi`):
+
+- `just compile [sample]` — compile `samples/<sample>/main.typ`
+- `just typst [sample]` — watch and recompile `samples/<sample>/main.typ`
+- `just latex [sample]` — watch and recompile `samples/<sample>/tex/main.tex`
+- `just diff [sample]` — regenerate `samples/<sample>/diff.pdf` when `main.pdf` changes
+- `just watch [sample]` — run `typst` and `diff` in parallel

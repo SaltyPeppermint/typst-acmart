@@ -1,4 +1,4 @@
-#import "template.typ": *
+#import "/template.typ": *
 
 #import "@preview/swank-tex:0.1.0": *
 

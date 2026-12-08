@@ -1,4 +1,4 @@
-#import "template.typ": *
+#import "/template.typ": *
 
 #let Descend = text(style: "italic")[Descend#sym.space.thin]
 
@@ -814,7 +814,7 @@ for k in [4, 2, 1] {
 }
 ```)
         },
-    image(width: 90%, "sample-descend-pldi-paper/img/Upsweap.svg")
+    image(width: 90%, "tex/img/Upsweap.svg")
   )
 ) <fig:upsweep>
 
@@ -1126,4 +1126,4 @@ At-types track which memory space their allocated value is stored in.
 #set text(size: 8pt)
 #set par(first-line-indent: 0pt)
 
-#bibliography("sample-descend-pldi-paper/bib.bib")
+#bibliography("tex/bib.bib")
