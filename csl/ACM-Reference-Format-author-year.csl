@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="display-and-sort" page-range-format="chicago">
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="display-and-sort" page-range-format="expanded">
   <info>
     <title>ACM Transactions bibliography style (author-year)</title>
     <id>https://github.com/michel-steuwer/typst-acmart/raw/refs/heads/primary/ACM-Reference-Format-author-year.csl</id>
@@ -136,11 +136,6 @@
         </else-if>
       </choose>
       <choose>
-        <if type="webpage post-weblog" match="any">
-          <date variable="issued" form="text"/>
-        </if>
-      </choose>
-      <choose>
         <if variable="issued" match="none">
           <group delimiter=" ">
             <text term="accessed" text-case="capitalize-first"/>
@@ -172,7 +167,7 @@
         </choose>
       </if>
       <else-if type="bill book graphic legislation motion_picture song" match="any">
-        <text variable="title" text-case="title" font-style="italic"/>
+        <text variable="title" font-style="italic"/>
         <group prefix=" (" suffix=")" delimiter=" ">
           <text term="version"/>
           <text variable="version"/>
@@ -182,9 +177,9 @@
         <choose>
           <if variable="reviewed-title">
             <group delimiter=". ">
-              <text variable="title" text-case="title" quotes="false"/>
+              <text variable="title" quotes="false"/>
               <group delimiter=", ">
-                <text variable="reviewed-title" text-case="title" font-style="italic" prefix="Review of "/>
+                <text variable="reviewed-title" font-style="italic" prefix="Review of "/>
                 <names variable="reviewed-author">
                   <label form="verb-short" text-case="lowercase" suffix=" "/>
                   <name and="text" delimiter=", "/>
@@ -194,7 +189,7 @@
           </if>
           <else>
             <group delimiter=", ">
-              <text variable="title" text-case="title" font-style="italic" prefix="Review of "/>
+              <text variable="title" font-style="italic" prefix="Review of "/>
               <names variable="reviewed-author">
                 <label form="verb-short" text-case="lowercase" suffix=" "/>
                 <name and="text" delimiter=", "/>
@@ -207,7 +202,7 @@
         <text variable="title"/>
       </else-if>
       <else>
-        <text variable="title" text-case="title" quotes="false"/>
+        <text variable="title" quotes="false"/>
       </else>
     </choose>
   </macro>
@@ -247,22 +242,15 @@
         <choose>
           <if variable="volume">
             <text variable="volume" prefix=" "/>
-            <group prefix=", " suffix="">
-              <choose>
-                <if variable="issue">
-                  <text variable="issue"/>
-                    <date variable="issued" prefix=" (" suffix=")">
-                      <date-part name="month" suffix=" "/>
-                      <date-part name="year"/>
-                    </date>
-                </if>
-                <else>
-                  <date variable="issued">
-                    <date-part name="month"/>
-                  </date>
-                </else>
-              </choose>
-            </group>
+            <choose>
+              <if variable="issue">
+                <text variable="issue" prefix=", "/>
+              </if>
+            </choose>
+            <date variable="issued" prefix=" (" suffix=")">
+              <date-part name="month" suffix=" "/>
+              <date-part name="year"/>
+            </date>
           </if>
           <else-if variable="issue">
             <group delimiter=" " prefix=", ">
@@ -297,7 +285,7 @@
           </group>
         </group>
       </else-if>
-      <else-if type="chapter entry-dictionary entry-encyclopedia paper-conference" match="any">
+      <else-if type="chapter entry-dictionary entry-encyclopedia" match="any">
         <choose>
           <if variable="page" match="none">
             <group prefix=". ">
@@ -311,7 +299,21 @@
   </macro>
   <macro name="locators-chapter">
     <choose>
-      <if type="chapter entry-dictionary entry-encyclopedia paper-conference" match="any">
+      <if type="paper-conference" match="any">
+        <choose>
+          <if variable="page">
+            <choose>
+              <if variable="publisher publisher-place" match="any">
+                <text variable="page" prefix=", "/>
+              </if>
+              <else>
+                <text variable="page" prefix=". "/>
+              </else>
+            </choose>
+          </if>
+        </choose>
+      </if>
+      <else-if type="chapter entry-dictionary entry-encyclopedia" match="any">
         <choose>
           <if variable="page">
             <group prefix=", ">
@@ -320,7 +322,7 @@
             </group>
           </if>
         </choose>
-      </if>
+      </else-if>
     </choose>
   </macro>
   <macro name="locators-article">
@@ -404,11 +406,11 @@
     </choose>
     <choose>
       <if type="webpage">
-        <text variable="container-title" text-case="title"/>
+        <text variable="container-title"/>
       </if>
       <else-if type="legal_case" match="none">
         <group delimiter=" ">
-          <text variable="container-title" text-case="title" font-style="italic"/>
+          <text variable="container-title" font-style="italic"/>
           <choose>
             <if type="post-weblog">
               <text value="(blog)"/>
@@ -419,10 +421,38 @@
     </choose>
   </macro>
   <macro name="publisher">
-    <group delimiter=": ">
-      <text variable="publisher-place"/>
-      <text variable="publisher"/>
-    </group>
+    <choose>
+      <if type="paper-conference">
+        <group delimiter=", ">
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+        </group>
+      </if>
+      <else-if type="webpage" match="none">
+        <group delimiter=": ">
+          <text variable="publisher-place"/>
+          <text variable="publisher"/>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="conference-series">
+    <choose>
+      <if type="paper-conference">
+        <text variable="event-place" prefix=" (" suffix=")"/>
+        <choose>
+          <if variable="collection-title">
+            <group prefix=" (" suffix=")" delimiter=", ">
+              <text variable="collection-title"/>
+              <group delimiter=" ">
+                <text term="volume" form="short" text-case="capitalize-first"/>
+                <text variable="volume"/>
+              </group>
+            </group>
+          </if>
+        </choose>
+      </if>
+    </choose>
   </macro>
   <macro name="date">
     <choose>
@@ -479,17 +509,17 @@
   </macro>
   <macro name="collection-title">
     <choose>
-      <if match="none" type="article-journal">
+      <if match="none" type="article-journal paper-conference">
         <choose>
           <if match="none" is-numeric="collection-number">
             <group delimiter=", ">
-              <text variable="collection-title" text-case="title"/>
+              <text variable="collection-title"/>
               <text variable="collection-number"/>
             </group>
           </if>
           <else>
             <group delimiter=" ">
-              <text variable="collection-title" text-case="title"/>
+              <text variable="collection-title"/>
               <text variable="collection-number"/>
             </group>
           </else>
@@ -603,7 +633,7 @@
       </else>
     </choose>
   </macro>
-  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="true" givenname-disambiguation-rule="primary-name" collapse="year" after-collapse-delimiter="; ">
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="true" givenname-disambiguation-rule="primary-name" collapse="year" after-collapse-delimiter="; ">
     <layout prefix="[" suffix="]" delimiter="; ">
       <group delimiter=", ">
         <choose>
@@ -625,30 +655,34 @@
       </group>
     </layout>
   </citation>
-  <bibliography hanging-indent="true" et-al-min="11" et-al-use-first="7" subsequent-author-substitute="&#8212;&#8212;&#8212;" entry-spacing="0">
+  <bibliography hanging-indent="true" et-al-min="21" et-al-use-first="20" entry-spacing="0">
     <sort>
       <key macro="contributors"/>
       <key macro="date-sort"/>
       <key variable="title"/>
     </sort>
     <layout>
-      <group delimiter=". ">
-        <text macro="contributors"/>
-        <text macro="date"/>
-        <text macro="title"/>
+      <group suffix=".">
+        <group delimiter=". ">
+          <text macro="contributors"/>
+          <text macro="date"/>
+          <text macro="title"/>
+        </group>
+        <text macro="description"/>
+        <text macro="secondary-contributors" prefix=". "/>
+        <text macro="container-title" prefix=". "/>
+        <text macro="conference-series"/>
+        <text macro="container-contributors"/>
+        <text macro="edition"/>
+        <text macro="issue"/>
+        <text macro="locators-chapter"/>
+        <text macro="collection-title-journal" prefix=", " suffix=", "/>
+        <text macro="locators"/>
+        <text macro="collection-title" prefix=". "/>
+        <text macro="locators-article"/>
       </group>
-      <text macro="description"/>
-      <text macro="secondary-contributors" prefix=". "/>
-      <text macro="container-title" prefix=". "/>
-      <text macro="container-contributors"/>
-      <text macro="edition"/>
-      <text macro="issue"/>
-      <text macro="locators-chapter"/>
-      <text macro="collection-title-journal" prefix=", " suffix=", "/>
-      <text macro="locators"/>
-      <text macro="collection-title" prefix=". "/>
-      <text macro="locators-article"/>
-      <text macro="access" prefix=". "/>
+      <text macro="access" prefix=" "/>
+      <text variable="note" prefix=" " suffix="."/>
     </layout>
   </bibliography>
 </style>

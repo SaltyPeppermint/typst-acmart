@@ -1,0 +1,22 @@
+[package]
+name = "acmart"
+version = "0.1.0"
+entrypoint = "template.typ"
+authors = ["Michel Steuwer"]
+license = "MIT"
+description = "ACM Master Article Template (acmart v2.12) for Typst"
+repository = "https://github.com/michel-steuwer/typst-acmart"
+keywords = ["acm", "acmart", "academic", "paper", "conference", "journal"]
+categories = ["paper"]
+compiler = "0.14.0"
+exclude = [
+  "acmart-primary/*",
+  "samples/*",
+  "STATUS.md",
+  ".github/*",
+  "flake.*",
+  ".direnv/*",
+  ".envrc",
+  "justfile",
+  ".pre-commit-config.yaml",
+]

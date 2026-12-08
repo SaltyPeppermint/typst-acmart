@@ -1,0 +1,10 @@
+// Official ACM colors defined in acmart-tagged.cls (v2.12, lines 591-598)
+
+#let ACMBlue = cmyk(100%, 10%, 0%, 10%)
+#let ACMYellow = cmyk(0%, 16%, 100%, 0%)
+#let ACMOrange = cmyk(0%, 42%, 100%, 1%)
+#let ACMRed = cmyk(0%, 90%, 86%, 0%)
+#let ACMLightBlue = cmyk(49%, 1%, 0%, 0%)
+#let ACMGreen = cmyk(20%, 0%, 100%, 19%)
+#let ACMPurple = cmyk(55%, 100%, 0%, 15%)
+#let ACMDarkBlue = cmyk(100%, 58%, 0%, 21%)

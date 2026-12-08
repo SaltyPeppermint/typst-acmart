@@ -25,6 +25,8 @@
                 typst
                 typstyle
                 diff-pdf
+                poppler-utils
+                python3
                 watchexec
                 just
                 prek
@@ -35,15 +37,20 @@
               ])
               ++ extraPackages;
 
-            TYPST_FONT_PATHS = pkgs.lib.makeSearchPath "share/fonts" (
-              with pkgs;
-              [
-                inconsolata
-                libertine
-                libertinus
-                lmodern
-              ]
-            );
+            # Libertine/Biolinum come from TeX Live's `libertine` package, the files LaTeX
+            # uses; unlike nixpkgs' `libertine` it includes Biolinum Bold Oblique
+            # (LinBiolinum_RBO), which acmart uses for bold italic sans text.
+            TYPST_FONT_PATHS = pkgs.lib.concatStringsSep ":" [
+              (pkgs.lib.makeSearchPath "share/fonts" (
+                with pkgs;
+                [
+                  inconsolata
+                  libertinus
+                  lmodern
+                ]
+              ))
+              "${pkgs.texlivePackages.libertine.tex}/fonts/opentype"
+            ];
           };
       in
       {
