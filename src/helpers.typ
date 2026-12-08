@@ -119,3 +119,15 @@
 #let grantnum(url: none, num) = {
   if url != none and url != "" { [#num (#link(url)[#url])] } else { [#num] }
 }
+
+/// Year-only citation helper (`\shortcite`, acmart-tagged.cls L580).
+#let shortcite(key, ..args) = cite(key, form: "year", ..args)
+
+/// Appendix show-rule (`\appendix`): switches section numbering to `A`, `A.1`, `A.1.1`
+/// and resets heading and theorem counters.
+#let appendix(body) = {
+  counter(heading).update(0)
+  counter(figure.where(kind: "acm-theorem")).update(0)
+  set heading(numbering: "A.1.1")
+  body
+}

@@ -12,6 +12,7 @@ compiler = "0.14.0"
 exclude = [
   "acmart-primary/*",
   "samples/*",
+  "scripts/*",
   "STATUS.md",
   ".github/*",
   "flake.*",

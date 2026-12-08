@@ -22,8 +22,9 @@
 )
 #import "src/authors.typ": join-andify, normalize-authors
 #import "src/helpers.typ": (
-  acks, anon, bigskip, grantnum, grantsponsor, mediumskip, noindentparagraph,
-  parIndent, parIndentAmount, paragraph, received, smallskip, subsubsection,
+  acks, anon, appendix, bigskip, grantnum, grantsponsor, mediumskip,
+  noindentparagraph, parIndent, parIndentAmount, paragraph, received, shortcite,
+  smallskip, subsubsection,
 )
 #import "src/config.typ": resolve-config
 #import "src/links.typ": apply-links
@@ -246,6 +247,16 @@
     below: tex-vspace(body-leading, fmt.skips.small),
   )
   show enum: set block(
+    above: tex-vspace(body-leading, fmt.skips.small),
+    below: tex-vspace(body-leading, fmt.skips.small),
+  )
+  // acmart-tagged.cls L988-994: `\descriptionlabel` = `\upshape\bfseries`, ACM list spacing
+  set terms(
+    separator: h(4pt),
+    hanging-indent: fmt.parindent + 6.5pt,
+    spacing: body-leading,
+  )
+  show terms: set block(
     above: tex-vspace(body-leading, fmt.skips.small),
     below: tex-vspace(body-leading, fmt.skips.small),
   )

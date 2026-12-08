@@ -302,10 +302,18 @@
             let tot = counter(page).final().first() - cfg.start-page + 1
             let pages-word = if tot == 1 { "page" } else { "pages" }
             let bt = if cfg.booktitle != none { cfg.booktitle } else { "" }
+            let bt-and-eds = if cfg.editors.len() == 0 {
+              emph[#bt.]
+            } else {
+              let ed-abbrev = if cfg.editors.len() == 1 { "(Ed.)" } else {
+                "(Eds.)"
+              }
+              [#emph[#bt,] #join-andify(cfg.editors)~#ed-abbrev.]
+            }
             let art-str = if cfg.acm-article != none {
               [, Article #cfg.acm-article]
             } else { none }
-            [ In #emph(bt). ACM, New York, NY, USA#art-str, #tot #pages-word.]
+            [ In #bt-and-eds ACM, New York, NY, USA#art-str, #tot #pages-word.]
           }
           let doi-part = if cfg.acm-doi != none and cfg.acm-doi != "" {
             [ #format-doi(cfg.acm-doi)]

@@ -97,6 +97,8 @@
   let page-bg = _draft-watermark(cfg.authordraft)
   let review-numbers = _review-numbers(fmt, cfg.review)
 
+  set columns(gutter: if fmt.columns > 1 { fmt.column-sep } else { 4% })
+
   set page(
     width: fmt.paper-width,
     height: fmt.paper-height,

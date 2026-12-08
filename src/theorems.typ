@@ -5,10 +5,23 @@
 #let acm-theorem-counter = counter(figure.where(kind: "acm-theorem"))
 
 /// Format a theorem number at `loc` as `<section>.<n>` (or `<n>` before Section 1).
+/// Uses the nearest preceding level-1 heading's numbering so appendices format as `A.1`.
 #let format-theorem-number(loc) = {
   let sec = counter(heading).at(loc).at(0, default: 0)
   let thm = acm-theorem-counter.at(loc).first()
-  if sec > 0 { str(sec) + "." + str(thm) } else { str(thm) }
+  if sec > 0 {
+    let prev-secs = query(selector(heading.where(level: 1)).before(loc))
+    let sec-fmt = if (
+      prev-secs.len() > 0 and prev-secs.last().numbering != none
+    ) {
+      prev-secs.last().numbering
+    } else {
+      "1"
+    }
+    numbering(sec-fmt, sec) + "." + str(thm)
+  } else {
+    str(thm)
+  }
 }
 
 /// Apply theorem figure rendering and per-section counter reset.
