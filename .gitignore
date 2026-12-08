@@ -1,2 +1,7 @@
 acmart-primary/*.fdb_latexmk
 acmart-primary/*.fls
+
+# direnv / Nix
+.direnv/
+result
+result-*
