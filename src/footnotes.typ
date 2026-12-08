@@ -2,8 +2,8 @@
 // + copyright/permission) matching acmart-tagged.cls (L496, L713-718, L2129-2154).
 
 #import "authors.typ": render-authors-addresses
-#import "colors.typ": ACMPurple
-#import "copyright.typ": render-copyright-block
+#import "data/colors.typ": ACMPurple
+#import "data/copyright.typ": render-copyright-block
 #import "state.typ": acm-p1-anchor
 #import "typography.typ": (
   acm-justification-limits, baseline-metrics, footnote-rule, footnote-struts,

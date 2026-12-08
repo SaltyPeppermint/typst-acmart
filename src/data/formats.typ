@@ -1,7 +1,7 @@
 // Per-format geometry and styling specifications extracted from
 // acmart-primary/acmart-tagged.cls (v2.12).
 
-#import "typography.typ": (
+#import "../typography.typ": (
   main-font, sf-font, size-scale-for, skips-for, strut-depth-ratio,
   strut-height-ratio,
 )

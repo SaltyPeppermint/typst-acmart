@@ -2,7 +2,7 @@
 // run-in headings (\subsubsection, \paragraph, \noindentparagraph), skips,
 // anonymization (\anon), acknowledgments (acks), received dates, and grants.
 
-#import "colors.typ": ACMOrange
+#import "data/colors.typ": ACMOrange
 #import "state.typ": acm-after-heading, acm-config-state, acm-skips
 #import "typography.typ": skips-for, tex-pt
 

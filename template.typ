@@ -1,7 +1,7 @@
 // Typst implementation of the ACM Master Article Template (acmart v2.12).
 
-#import "src/colors.typ": *
-#import "src/journals.typ": journals, lookup-journal
+#import "src/data/colors.typ": *
+#import "src/data/journals.typ": journals, lookup-journal
 #import "src/typography.typ": (
   acm-justification-limits, acm-text-costs, baseline-metrics, bigskipamount,
   footnote-rule, footnote-struts, main-font, mainFont, math-font, math-tt-font,
@@ -12,8 +12,8 @@
 #import "src/state.typ": (
   acm-after-heading, acm-config-state, acm-p1-anchor, acm-skips,
 )
-#import "src/formats.typ": formats, get-format
-#import "src/copyright.typ": (
+#import "src/data/formats.typ": formats, get-format
+#import "src/data/copyright.typ": (
   copyright-modes, display-month, format-doi, render-copyright-block,
 )
 #import "src/theorems.typ": (

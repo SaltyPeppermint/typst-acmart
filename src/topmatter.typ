@@ -5,7 +5,7 @@
   format-orcid-name, format-title-affiliation, join-andify,
   render-author-note-marks,
 )
-#import "copyright.typ": display-month, format-doi
+#import "data/copyright.typ": display-month, format-doi
 #import "state.typ": acm-p1-anchor
 #import "typography.typ": (
   acm-justification-limits, baseline-metrics, sized-text, strut-depth-ratio,

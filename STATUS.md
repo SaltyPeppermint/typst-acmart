@@ -5,7 +5,7 @@
 - **Page-1 footnote & copyright block ordering**: The `thanks`, Authors' Contact Information, and copyright/permission blocks now render inside the page-1 footnote container after any `title-note`, `subtitle-note`, `author.note`, or page-1 body footnotes (replacing the earlier bottom float).
 
 ## Implemented (`acmsmall` — `acmart` v2.12 target)
-- Package manifest (`typst.toml`) and modular architecture under `src/` (`colors.typ`, `journals.typ`, `typography.typ`, `formats.typ`, `copyright.typ`, `theorems.typ`, `topmatter.typ`).
+- Package manifest (`typst.toml`) and modular architecture under `src/` (`data/{colors,copyright,formats,journals}.typ`, `authors.typ`, `config.typ`, `floats.typ`, `footnotes.typ`, `headings.typ`, `helpers.typ`, `links.typ`, `page.typ`, `state.typ`, `theorems.typ`, `topmatter.typ`, `typography.typ`).
 - Complete 73-journal lookup table and all 16 ACM copyright modes extracted from `acmart-primary/acmart-tagged.cls` (v2.12).
 - Uses Typst builtins (`numbering("*")`, `datetime.display(...)`, `par.line(numbering: ...)`, `par.justification-limits`, `"association-for-computing-machinery"` CSL) and native theorem/definition/proof environments with per-section numbering and cross-referencing (zero `@preview` dependencies).
 - Systematic `amsart` type scale (`10pt` / `9pt` base sizes), TeX-point conversion (`72 / 72.27`), `heightrounded` page calculation, and `tex-vspace` without scattered magic numbers.

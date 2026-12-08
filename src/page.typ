@@ -1,7 +1,7 @@
 // Page geometry, running headers/footers, draft watermark, timestamp, and review
 // marginal line-number grid (`acmart-tagged.cls` L599-605, L2866-2934).
 
-#import "copyright.typ": display-month
+#import "data/copyright.typ": display-month
 #import "typography.typ": (
   baseline-metrics, main-font, sf-font, strut-depth-ratio, tex-pt,
 )

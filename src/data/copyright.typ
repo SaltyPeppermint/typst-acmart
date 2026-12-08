@@ -1,7 +1,7 @@
 // Copyright, permission text, and bibstrip generation matching
 // acmart-primary/acmart-tagged.cls (v2.12, lines 1833-2205).
 
-#import "typography.typ": strut-height-ratio
+#import "../typography.typ": strut-height-ratio
 
 #let display-month(month) = {
   assert(

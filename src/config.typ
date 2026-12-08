@@ -1,8 +1,8 @@
 // Pure option resolution for `acmart()` matching acmart-tagged.cls v2.12 interactions.
 
 #import "authors.typ": join-andify, normalize-authors
-#import "formats.typ": get-format
-#import "journals.typ": lookup-journal
+#import "data/formats.typ": get-format
+#import "data/journals.typ": lookup-journal
 
 /// Resolve format, journal, author normalization, and option interactions into a single
 /// normalized configuration dictionary passed to page/footnote/topmatter modules.

@@ -1,6 +1,6 @@
 // Link, citation, and cross-reference rules matching acmart's hyperref setup.
 
-#import "colors.typ": ACMDarkBlue, ACMPurple
+#import "data/colors.typ": ACMDarkBlue, ACMPurple
 #import "theorems.typ": format-theorem-number
 
 /// Apply link/cite colors (`screen: true` vs `hidelinks`) and number-only `\ref` links.
