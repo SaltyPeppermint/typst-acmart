@@ -51,6 +51,8 @@
         };
       in
       {
+        formatter = pkgs.nixfmt;
+
         devShells = {
           default = pkgs.mkShell (
             fontEnv
