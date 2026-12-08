@@ -1,6 +1,7 @@
 // Link, citation, and cross-reference rules matching acmart's hyperref setup.
 
 #import "colors.typ": ACMDarkBlue, ACMPurple
+#import "theorems.typ": format-theorem-number
 
 /// Apply link/cite colors (`screen: true` vs `hidelinks`) and number-only `\ref` links.
 #let apply-links(screen, body) = {
@@ -27,24 +28,23 @@
   }
   // hyperref's `\ref` links (and, with `screen`, colors) only the number: "Section 3"
   // has a plain "Section" and a linked "3". Rebuild references to numbered headings,
-  // figures and equations that way; leave others (citations, theorems) alone.
+  // figures, theorems, and equations that way; leave citations alone.
   show ref: it => {
     let el = it.element
     let rebuild = (
       el != none
         and el.func() in (heading, figure, math.equation)
         and el.numbering != none
-        and not (
-          el.func() == figure
-            and type(el.kind) == str
-            and el.kind.starts-with("great-theorem")
-        )
     )
     if not rebuild { return it }
-    let key = if el.func() == figure { figure.where(kind: el.kind) } else {
-      el.func()
+    let num = if el.func() == figure and el.kind == "acm-theorem" {
+      format-theorem-number(el.location())
+    } else {
+      let key = if el.func() == figure { figure.where(kind: el.kind) } else {
+        el.func()
+      }
+      numbering(el.numbering, ..counter(key).at(el.location()))
     }
-    let num = numbering(el.numbering, ..counter(key).at(el.location()))
     let num-link = link(el.location(), num)
     let supplement = if it.supplement == auto { el.supplement } else if (
       type(it.supplement) == function

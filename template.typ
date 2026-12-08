@@ -17,8 +17,8 @@
   copyright-modes, display-month, format-doi, render-copyright-block,
 )
 #import "src/theorems.typ": (
-  acm-theorem-counter, conjecture, corollary, definition, example,
-  great-theorems-init, lemma, proof, proposition, theorem,
+  acm-theorem-counter, apply-theorems, conjecture, corollary, definition,
+  example, lemma, proof, proposition, theorem,
 )
 #import "src/authors.typ": join-andify, normalize-authors
 #import "src/helpers.typ": (
@@ -250,9 +250,11 @@
     below: tex-vspace(body-leading, fmt.skips.small),
   )
 
-  // Theorems, headings, floats & captions
-  show: great-theorems-init
+  // Headings, theorems, floats & captions
+  // (`apply-theorems` comes after `apply-headings` so its level-1 heading counter-reset
+  // show rule runs before `apply-headings` replaces the heading element.)
   show: apply-headings.with(fmt, norm-m)
+  show: apply-theorems
   show: apply-floats.with(fmt)
 
   // Bibliography (`acmart-tagged.cls` L302-395)

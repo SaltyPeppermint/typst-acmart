@@ -7,7 +7,7 @@
 ## Implemented (`acmsmall` — `acmart` v2.12 target)
 - Package manifest (`typst.toml`) and modular architecture under `src/` (`colors.typ`, `journals.typ`, `typography.typ`, `formats.typ`, `copyright.typ`, `theorems.typ`, `topmatter.typ`).
 - Complete 73-journal lookup table and all 16 ACM copyright modes extracted from `acmart-primary/acmart-tagged.cls` (v2.12).
-- Uses Typst builtins (`numbering("*")`, `datetime.display(...)`, `par.line(numbering: ...)`, `par.justification-limits`, `"association-for-computing-machinery"` CSL) and `@preview/great-theorems` + `@preview/rich-counters` for theorem/definition/proof environments with native cross-referencing.
+- Uses Typst builtins (`numbering("*")`, `datetime.display(...)`, `par.line(numbering: ...)`, `par.justification-limits`, `"association-for-computing-machinery"` CSL) and native theorem/definition/proof environments with per-section numbering and cross-referencing (zero `@preview` dependencies).
 - Systematic `amsart` type scale (`10pt` / `9pt` base sizes), TeX-point conversion (`72 / 72.27`), `heightrounded` page calculation, and `tex-vspace` without scattered magic numbers.
 - Core options: `screen`, `anonymous` (+ `anon`), `review` (marginal line numbers), `nonacm`, `authorversion`, `authordraft`, `timestamp`, `start-page`, `print-ccs`, `print-acmref`, `print-folios`, `citestyle` (`acmnumeric` & `acmauthoryear`), `acks`, `received`, theorem/definition/proof environments, and multi-line caption handling.
 
