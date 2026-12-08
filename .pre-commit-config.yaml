@@ -1,0 +1,48 @@
+repos:
+  - repo: builtin
+    hooks:
+      - id: check-added-large-files
+        exclude: \.pdf$
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+        exclude: ^(acmart-primary/|samples/[^/]+/tex/)
+      - id: trailing-whitespace
+        exclude: ^(acmart-primary/|samples/[^/]+/tex/)
+
+  - repo: local
+    hooks:
+      # Typst
+      - id: typstyle
+        name: typstyle
+        entry: typstyle -i
+        language: system
+        files: \.typ$
+
+      - id: typst-compile
+        name: typst compile
+        entry: typst compile --root . samples/descend-pldi/main.typ /tmp/typst-acmart-descend-pldi.pdf
+        language: system
+        files: \.typ$
+        pass_filenames: false
+
+      # Nix
+      - id: nixfmt
+        name: nixfmt
+        entry: nixfmt
+        language: system
+        types: [nix]
+
+      - id: deadnix
+        name: deadnix
+        entry: deadnix --fail
+        language: system
+        types: [nix]
+
+      - id: statix
+        name: statix
+        entry: statix check
+        language: system
+        types: [nix]
+        pass_filenames: false
