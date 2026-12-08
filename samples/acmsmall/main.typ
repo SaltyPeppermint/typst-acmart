@@ -93,7 +93,7 @@
       ),
     )
   },
-  shortauthors: "Trovato et al.",
+  short-authors: "Trovato et al.",
   abstract: [
     A clear and well-documented Typst document is presented as an
     article formatted for publication by ACM in a conference proceedings
@@ -102,24 +102,33 @@
     as many of the formatting elements an author may use in the
     preparation of the documentation of their work.
   ],
-  // ccs: (
-  //   ([Computer systems organization], (
-  //       (500, [Embedded systems]),
-  //       (300, [Redundancy]),
-  //       (0,   [Robotics]))),
-  //   ([Networks], (
-  //       (100, [Network reliability]),))
-  // ),
-  // keywords: ("datasets", "neural networks", "gaze detection", "text tagging"),
+  ccs: (
+    (
+      [Computer systems organization],
+      (
+        (500, [Embedded systems]),
+        (300, [Redundancy]),
+        (100, [Robotics]),
+      ),
+    ),
+    (
+      [Networks],
+      (
+        (100, [Network reliability]),
+      ),
+    ),
+  ),
+  keywords: ("datasets", "neural networks", "gaze detection", "text tagging"),
   copyright: "acmlicensed",
 
-  acmJournal: "JACM",
-  acmVolume: 37,
-  acmNumber: 4,
-  acmArticle: 111,
-  acmMonth: 8,
+  acm-journal: "JACM",
+  acm-volume: 37,
+  acm-number: 4,
+  acm-article: 111,
+  acm-month: 8,
 
-  acmYear: 2018,
+  acm-year: 2018,
+  acm-doi: "XXXXXXX.XXXXXXX",
 )
 
 = Introduction
