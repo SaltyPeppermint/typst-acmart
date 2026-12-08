@@ -412,7 +412,7 @@
   show raw: set text(font: ttFont)
   show raw.where(block: true): set text(size: 8pt)
 
-  set bibliography(style: "ACM-Reference-Format-author-year.csl")
+  set bibliography(style: "csl/ACM-Reference-Format-author-year.csl")
 
   // Display content
   body
