@@ -11,3 +11,6 @@ samples/*/tex/main.pdf
 .direnv/
 result
 result-*
+
+# Python
+**/*.pyc

@@ -19,6 +19,11 @@ latex sample=default_sample:
 # compile and diff typst sample against latex reference
 diff sample=default_sample: (compile sample)
     diff-pdf --output-diff=samples/{{ sample }}/diff.pdf samples/{{ sample }}/tex/main.pdf samples/{{ sample }}/main.pdf || true
+    python3 scripts/pagesync.py samples/{{ sample }}/tex/main.pdf samples/{{ sample }}/main.pdf
+
+# report page-break drift between the latex reference and the typst output
+pagesync sample=default_sample: (compile sample)
+    python3 scripts/pagesync.py samples/{{ sample }}/tex/main.pdf samples/{{ sample }}/main.pdf
 
 # watch sources and regenerate diff.pdf
 watch sample=default_sample:
