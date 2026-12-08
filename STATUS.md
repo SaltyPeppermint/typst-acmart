@@ -69,8 +69,9 @@ State after this round: 24 vs 24 pages (every page aligned 1-to-1), 22/24 page s
 
 ### P2
 - [ ] Generate LaTeX references for the other formats from `acmart-primary/samples/samples.dtx` and diff them (including two-column `review` grid).
-- [ ] Missing formats & two-column topmatter: `sigplan`, `sigchi`, `sigchi-a`, `siggraph`, `acmengage`, `acmcp`; spanning two-column topmatter (`\twocolumn[\box\mktitle@bx]`), centered/grid author layouts (`\@mktitle@iii`/`iv`, `\@mkauthors@iii`/`iv`, `authors-per-row`), conference running headers & `footrulewidth`, `fmt.url-font`.
-- [ ] Format-specific & i18n features: `sidebar`/`marginfigure`/`margintable` (`sigchi-a`), `articletype` (`acmcp`), `french`/`german`/`spanish` localization & `\translatedtitle`/`\translatedabstract`/`\translatedkeywords`, two-column last-page balancing (`balance`/`pbalance` — likely engine-limited).
-- [ ] Docs & test coverage: update `README.md` with layout, `just pagesync`, and usage examples; add samples exercising `theorem`/`proof`, `#subsubsection`, `#appendix`, `#acks`, `#anon`, and non-`acmsmall` formats.
+- [ ] Missing formats: `sigplan`, `sigchi`, `sigchi-a` (`\@mktitle@iv`/`\@mkauthors@iv`, `sidebar`/`marginfigure`/`margintable`), `siggraph`, `acmengage`, `acmcp` (`articletype`, `footrulewidth`).
+- [ ] i18n & balancing: `french`/`german`/`spanish` localization & `\translatedtitle`/`\translatedabstract`/`\translatedkeywords`; two-column last-page balancing (`balance`/`pbalance` — likely engine-limited).
+- [ ] Test coverage: add samples exercising `theorem`/`proof`, `#subsubsection`, `#appendix`, `#acks`, `#anon`, and non-`acmsmall` formats.
+- [x] Two-column & conference layout (`sigconf`/`acmtog`/`acmlarge`/`manuscript`): spanning two-column topmatter (`\twocolumn[\box\mktitle@bx]`), centered title (`\@mktitle@iii`) & multi-column author grid (`\@mkauthors@iii` + `authors-per-row`), conference/journal running headers & footers, `\section*` Abstract/CCS/Keywords for proceedings, and `fmt.url-font`.
 - [x] Verify options `review`, `anonymous`, `authordraft`, `screen`, `nonacm` against LaTeX output (see "Options").
-- [x] Quick wins: `columns(gutter: fmt.column-sep)`, `acm-editors` in conference ACM Reference Format, `terms` (`description`) list styling, `#appendix` & `#shortcite` helpers, `scripts/*` excluded in `typst.toml`.
+- [x] Quick wins & docs: `columns(gutter: fmt.column-sep)`, `acm-editors` in conference ACM Reference Format, `terms` (`description`) list styling, `#appendix` & `#shortcite` helpers, `scripts/*` excluded in `typst.toml`, `README.md` updated.

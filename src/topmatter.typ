@@ -9,7 +9,7 @@
 #import "state.typ": acm-p1-anchor
 #import "typography.typ": (
   acm-justification-limits, baseline-metrics, sized-text, strut-depth-ratio,
-  strut-height-ratio, tex-vspace, with-size,
+  strut-height-ratio, tex-pt, tex-vspace, with-size,
 )
 
 /// Render CCS Concepts matching `@ccsdesc` (acmart-tagged.cls L1797-1820).
@@ -57,11 +57,11 @@
   parts.join("; ") + [.]
 }
 
-/// Render single-column title + authors (`@mktitle@i` + `@mkauthors@i`).
+/// Render single-column title + authors (`@mktitle@i` + `@mkauthors@i`, L2442-2454, L2600-2634).
 #let _render-title-authors-single(cfg, with-p1-anchor: false) = {
   let fmt = cfg.fmt
   let sk = fmt.skips
-  let (title-sz, title-bs) = fmt.scale.at(fmt.title-size)
+  let (title-sz, _) = fmt.scale.at(fmt.title-size)
   let (auth-sz, auth-bs) = fmt.scale.at(fmt.author-size)
   let auth-m = baseline-metrics(auth-sz, auth-bs)
   let (small-sz, small-bs) = fmt.scale.small
@@ -190,6 +190,163 @@
   }
 }
 
+/// Number of columns per row in `\@mkauthors@iii` (acmart-tagged.cls L2650-2665).
+#let _author-grid-cols(group-count, authors-per-row) = {
+  if authors-per-row > 0 {
+    authors-per-row
+  } else if group-count <= 1 {
+    1
+  } else if group-count == 2 or group-count == 4 {
+    2
+  } else {
+    3
+  }
+}
+
+/// Render centered title + multi-column author grid (`@mktitle@iii` + `@mkauthors@iii`,
+/// acmart-tagged.cls L2455-2464, L2635-2699) for conference proceedings (`sigconf`, etc.).
+#let _render-title-authors-centered(cfg, with-p1-anchor: false) = {
+  let fmt = cfg.fmt
+  let sk = fmt.skips
+  let auth-m = baseline-metrics(..fmt.scale.at(fmt.author-size))
+  let aff-m = baseline-metrics(..fmt.scale.at(fmt.affiliation-size))
+  let sep = tex-pt(12) // `\author@bx@sep = 1pc` (L2638)
+
+  // Title + Subtitle (`@mktitle@iii`: centered)
+  block(width: 100%, above: 0pt, below: tex-vspace(auth-m.leading, sk.big), {
+    if with-p1-anchor {
+      place(top + left, footnote(numbering: _ => "")[#acm-p1-anchor])
+      counter(footnote).update(0)
+    }
+    align(center, {
+      with-size(
+        fmt.scale,
+        fmt.title-size,
+        font: fmt.title-font,
+        weight: fmt.title-weight,
+        {
+          set par(justify: false, first-line-indent: 0pt)
+          [#cfg.title#if cfg.title-note != none {
+              let msg = if cfg.anonymous { [Title note] } else {
+                cfg.title-note
+              }
+              footnote(numbering: "*", msg)
+            }]
+        },
+      )
+      if cfg.subtitle != none {
+        parbreak()
+        with-size(
+          fmt.scale,
+          "Large",
+          font: fmt.title-font,
+          weight: "regular",
+          {
+            set par(justify: false, first-line-indent: 0pt)
+            [#cfg.subtitle#if cfg.subtitle-note != none {
+                let msg = if cfg.anonymous { [Subtitle note] } else {
+                  cfg.subtitle-note
+                }
+                footnote(numbering: "*", msg)
+              }]
+          },
+        )
+      }
+    })
+  })
+
+  // Authors + Affiliations (`@mkauthors@iii`: centered boxes, 1pc gap, `\lineskip=1pc`)
+  let groups = cfg.norm.groups
+  if groups.len() > 0 {
+    let cols = _author-grid-cols(groups.len(), cfg.authors-per-row)
+    let render-cell(g) = {
+      let auth-lines = g.authors.map(a => {
+        let name = if cfg.anonymous { a.name } else { format-orcid-name(a) }
+        [#name#render-author-note-marks(a, anonymous: cfg.anonymous)]
+      })
+      let aff-lines = ()
+      for aff in g.affiliations {
+        let formatted = format-title-affiliation(aff, is-journal: false)
+        if formatted != "" { aff-lines.push(formatted) }
+      }
+      if not cfg.anonymous {
+        for a in g.authors {
+          let em = a.at("email", default: none)
+          if em != none {
+            let ems = if type(em) == array { em } else { (em,) }
+            for e in ems { aff-lines.push([#e]) }
+          }
+        }
+      }
+      align(center, {
+        with-size(
+          fmt.scale,
+          fmt.author-size,
+          font: fmt.author-font,
+          {
+            set par(justify: false, first-line-indent: 0pt)
+            auth-lines.join(linebreak())
+          },
+        )
+        if aff-lines.len() > 0 {
+          v(aff-m.leading)
+          with-size(
+            fmt.scale,
+            fmt.affiliation-size,
+            font: fmt.affiliation-font,
+            {
+              set par(justify: false, first-line-indent: 0pt)
+              aff-lines.join(linebreak())
+            },
+          )
+        }
+      })
+    }
+
+    // Group cells into centered rows of at most `cols` boxes so partial last rows center.
+    let rows = ()
+    let i = 0
+    while i < groups.len() {
+      let row-groups = groups.slice(i, calc.min(i + cols, groups.len()))
+      rows.push(
+        align(center, grid(
+          columns: (1fr,) * row-groups.len(),
+          column-gutter: sep,
+          ..row-groups.map(render-cell),
+        )),
+      )
+      i += cols
+    }
+
+    block(width: 100%, above: 0pt, below: tex-vspace(aff-m.leading, sk.big), {
+      stack(dir: ttb, spacing: sep, ..rows)
+    })
+  }
+}
+
+/// Render a special topmatter section (`@specialsection`, L2291-2320):
+/// run-in `\small` label for journal/manuscript formats, unnumbered `\section*` for sigconf.
+#let _render-special-section(cfg, heading-text, body) = {
+  let fmt = cfg.fmt
+  let sk = fmt.skips
+  let small-m = baseline-metrics(..fmt.scale.small)
+
+  if fmt.journal-bibstrip-or-tog {
+    block(width: 100%, above: tex-vspace(small-m.leading, sk.med), below: 0pt, {
+      with-size(fmt.scale, "small", {
+        set par(justify: true, first-line-indent: 0pt)
+        [#heading-text: #body]
+      })
+    })
+  } else {
+    heading(level: 1, numbering: none, heading-text)
+    block(width: 100%, above: 0pt, below: 0pt, {
+      set par(justify: true, first-line-indent: 0pt)
+      body
+    })
+  }
+}
+
 /// Render the topmatter (title, subtitle, authors, teaser, abstract, CCS, keywords, ACM Ref).
 #let render-topmatter(cfg, with-p1-anchor: false) = {
   let fmt = cfg.fmt
@@ -206,69 +363,89 @@
   let title-pullup = (
     fmt.topskip-shift + title-height - calc.max(fmt.topskip, title-height)
   )
-  v(-title-pullup)
 
-  // Title + Authors (dispatches on `fmt.title-layout` for P2 multi-column layouts)
-  _render-title-authors-single(cfg, with-p1-anchor: with-p1-anchor)
+  let render-header-block(anchor-here) = {
+    v(-title-pullup)
+    if fmt.title-layout == "centered" {
+      _render-title-authors-centered(cfg, with-p1-anchor: anchor-here)
+    } else {
+      _render-title-authors-single(cfg, with-p1-anchor: anchor-here)
+    }
+    if cfg.teaser != none {
+      block(
+        width: 100%,
+        above: tex-vspace(small-m.leading, sk.big),
+        below: tex-vspace(small-m.leading, sk.med),
+        cfg.teaser,
+      )
+    }
+  }
+
+  // Two-column formats (`acmtog`, `sigconf`) span title/authors/teaser across both columns
+  // (`\twocolumn[\box\mktitle@bx]`, acmart-tagged.cls L2349-2361); the page-1 footnote
+  // anchor sits at the top of column 1 so Typst's footnote container runs cleanly.
+  if fmt.columns == 2 {
+    place(top, scope: "parent", float: true, clearance: sk.med, {
+      render-header-block(false)
+    })
+    if with-p1-anchor {
+      place(top + left, footnote(numbering: _ => "")[#acm-p1-anchor])
+      counter(footnote).update(0)
+    }
+  } else {
+    render-header-block(with-p1-anchor)
+  }
 
   // Reset footnote counter before body footnotes (`\setcounter{footnote}{0}` in \maketitle)
   counter(footnote).update(0)
 
-  // Optional teaser figure (`@mkteasers`)
-  if cfg.teaser != none {
-    block(
-      width: 100%,
-      above: tex-vspace(small-m.leading, sk.big),
-      below: tex-vspace(small-m.leading, sk.med),
-      cfg.teaser,
-    )
-  }
-
-  // Abstract (`@mkabstract`: `\small`, first paragraph unindented, subsequent indented)
+  // Abstract (`@mkabstract`, L2786-2795):
+  // journal formats use `\small` with no heading; conference formats use `\section*{Abstract}`.
   if cfg.abstract != none {
-    block(width: 100%, above: 0pt, below: 0pt, {
-      set text(
-        size: small-m.size,
-        top-edge: small-m.top-edge,
-        bottom-edge: small-m.bottom-edge,
-      )
-      set par(
-        justify: true,
-        first-line-indent: (amount: fmt.parindent, all: false),
-        leading: small-m.leading,
-        spacing: small-m.leading,
-        justification-limits: acm-justification-limits,
-      )
-      cfg.abstract
-    })
+    if fmt.journal {
+      block(width: 100%, above: 0pt, below: 0pt, {
+        set text(
+          size: small-m.size,
+          top-edge: small-m.top-edge,
+          bottom-edge: small-m.bottom-edge,
+        )
+        set par(
+          justify: true,
+          first-line-indent: (amount: fmt.parindent, all: false),
+          leading: small-m.leading,
+          spacing: small-m.leading,
+          justification-limits: acm-justification-limits,
+        )
+        cfg.abstract
+      })
+    } else {
+      heading(level: 1, numbering: none)[Abstract]
+      block(width: 100%, above: 0pt, below: 0pt, {
+        set par(
+          justify: true,
+          first-line-indent: (amount: fmt.parindent, all: false),
+        )
+        cfg.abstract
+      })
+    }
   }
 
   // CCS Concepts (`@specialsection{CCS Concepts}`)
   if cfg.print-ccs and cfg.ccs != none and cfg.ccs.len() > 0 {
-    block(width: 100%, above: tex-vspace(small-m.leading, sk.med), below: 0pt, {
-      with-size(fmt.scale, "small", {
-        set par(justify: true, first-line-indent: 0pt)
-        [CCS Concepts: #render-ccs(cfg.ccs)]
-      })
-    })
+    _render-special-section(cfg, "CCS Concepts", render-ccs(cfg.ccs))
   }
 
   // Keywords (`@specialsection{\keywordsname}`)
   if cfg.keywords != none and cfg.keywords.len() > 0 {
-    let kw-label = if fmt.journal { "Additional Key Words and Phrases:" } else {
-      "Keywords:"
+    let kw-label = if fmt.journal { "Additional Key Words and Phrases" } else {
+      "Keywords"
     }
     let kw-body = if type(cfg.keywords) == array {
       cfg.keywords.join(", ")
     } else {
       cfg.keywords
     }
-    block(width: 100%, above: tex-vspace(small-m.leading, sk.med), below: 0pt, {
-      with-size(fmt.scale, "small", {
-        set par(justify: true, first-line-indent: 0pt)
-        [#kw-label #kw-body]
-      })
-    })
+    _render-special-section(cfg, kw-label, kw-body)
   }
 
   // ACM Reference Format (`@mkbibcitation`)

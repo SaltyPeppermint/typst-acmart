@@ -164,7 +164,7 @@
   )
 
   // Links & number-only cross-references
-  show: apply-links.with(cfg.screen)
+  show: apply-links.with(cfg.screen, fmt.url-font)
 
   // Fonts & baseline metrics
   set text(

@@ -78,10 +78,22 @@
   let fmt = cfg.fmt
   let foot-m = baseline-metrics(..fmt.scale.footnotesize)
 
-  let journal-footer-text = if cfg.nonacm or cfg.journal == none {
+  let journal-footer-text = if cfg.nonacm {
+    none
+  } else if fmt.name == "manuscript" {
+    [Manuscript submitted to ACM]
+  } else if fmt.journal-bibstrip and cfg.journal != none {
+    [#cfg.journal.short, Vol. #cfg.acm-volume, No. #cfg.acm-number, Article #cfg.acm-article. Publication date: #display-month(cfg.acm-month) #cfg.acm-year.]
+  } else if fmt.name == "acmtog" and cfg.conference != none {
+    [#cfg.conference.shortname, #cfg.conference.date, #cfg.conference.venue.]
+  } else {
+    none
+  }
+
+  let conf-header-text = if cfg.nonacm or cfg.conference == none {
     none
   } else {
-    [#cfg.journal.short, Vol. #cfg.acm-volume, No. #cfg.acm-number, Article #cfg.acm-article. Publication date: #display-month(cfg.acm-month) #cfg.acm-year.]
+    [#cfg.conference.shortname, #cfg.conference.date, #cfg.conference.venue]
   }
 
   let today = datetime.today()
@@ -148,11 +160,35 @@
           [#disp-pg]
         } else { none }
 
-        block(height: fmt.head-height, width: 100%, align(bottom, if is-even [
+        let head-content = if fmt.name == "acmlarge" or fmt.name == "acmtog" {
+          // acmart-tagged.cls L2972-2988: `page • authors` (LE), `title • page` (RO)
+          let sep = [#h(1em)#sym.bullet#h(1em)]
+          if is-even {
+            let left = if page-label != none {
+              [#page-label#sep#cfg.short-authors]
+            } else { cfg.short-authors }
+            align(left, left)
+          } else {
+            let right = if page-label != none {
+              [#cfg.short-title#sep#page-label]
+            } else { cfg.short-title }
+            align(right, right)
+          }
+        } else if not fmt.journal-bibstrip-or-tog {
+          // Proceedings (`sigconf`, L2999-3046):
+          // LE = conference info, RE = short authors; LO = short title, RO = conference info
+          if is-even [
+            #conf-header-text#h(1fr)#cfg.short-authors
+          ] else [
+            #cfg.short-title#h(1fr)#conf-header-text
+          ]
+        } else if is-even [
           #page-label#h(1fr)#cfg.short-authors
         ] else [
           #cfg.short-title#h(1fr)#page-label
-        ]))
+        ]
+
+        block(height: fmt.head-height, width: 100%, align(bottom, head-content))
       }
     },
     footer: context {
@@ -176,8 +212,19 @@
         } else {
           [#ts#h(1fr)#journal-footer-text]
         }
-      } else if cfg.print-folios {
-        align(center)[#disp-pg]
+      } else {
+        let folio = if cfg.print-folios { [#disp-pg] } else { none }
+        if ts == none {
+          if folio != none { align(center, folio) }
+        } else {
+          // Proceedings with timestamp: `\fancyfoot[C]{folio}` + `\fancyfoot[LO,RE]{ts}`
+          grid(
+            columns: (1fr, auto, 1fr),
+            align(left, if not is-even { ts } else { none }),
+            align(center, folio),
+            align(right, if is-even { ts } else { none }),
+          )
+        }
       }
     },
   )

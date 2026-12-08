@@ -3,17 +3,30 @@
 #import "data/colors.typ": ACMDarkBlue, ACMPurple
 #import "theorems.typ": format-theorem-number
 
-/// Apply link/cite colors (`screen: true` vs `hidelinks`) and number-only `\ref` links.
-#let apply-links(screen, body) = {
+/// Apply link/cite colors (`screen: true` vs `hidelinks`), `url-font` on external URLs,
+/// and number-only `\ref` links.
+#let apply-links(screen, url-font, body) = {
   show link: it => {
-    if screen {
-      if type(it.dest) == str {
+    if type(it.dest) == str {
+      // `\urlstyle` applies `url-font` to bare URLs, not `\href{url}{styled text}` (e.g. ORCID author names).
+      let is-bare-url = it.body == [#it.dest]
+      if is-bare-url {
+        set text(font: url-font)
+        if screen {
+          set text(fill: ACMDarkBlue)
+          it
+        } else {
+          it
+        }
+      } else if screen {
         set text(fill: ACMDarkBlue)
         it
       } else {
-        set text(fill: ACMPurple)
         it
       }
+    } else if screen {
+      set text(fill: ACMPurple)
+      it
     } else {
       it
     }
